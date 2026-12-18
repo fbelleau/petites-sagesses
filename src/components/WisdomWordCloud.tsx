@@ -122,7 +122,7 @@ export function WisdomWordCloud({
 
       const toneClass = ARCHIVAL_TONES[Math.floor(rand() * ARCHIVAL_TONES.length)];
       const serif = entry.count >= 2 ? rand() > 0.25 : rand() > 0.5;
-      const italic = serif && lang !== 'ar' && lang !== 'iu' && rand() > 0.68;
+      const italic = serif && lang !== 'ar' && lang !== 'iu' && lang !== 'ko' && rand() > 0.68;
       const offsetClass = OFFSET_CLASSES[Math.floor(rand() * OFFSET_CLASSES.length)];
 
       return {

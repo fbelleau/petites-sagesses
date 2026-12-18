@@ -5,6 +5,8 @@ import {
 } from './discussionQuestionsPart1';
 import { DISCUSSION_QUESTIONS_PART2 } from './discussionQuestionsPart2';
 import { DISCUSSION_QUESTIONS_IU } from './translationsIuExtras';
+import { DISCUSSION_QUESTIONS_KO } from './translationsKoExtras';
+import { DISCUSSION_QUESTIONS_UK } from './translationsUkExtras';
 
 export type FullDiscussionQuestionSet = Record<Language, [string, string, string]>;
 
@@ -20,6 +22,8 @@ export const DISCUSSION_UI: {
     pt: 'Perguntas para conversar em grupo',
     ar: 'أسئلة للنقاش الجماعي',
     iu: 'ᐊᐱᖅᑯᑏᑦ ᑲᑎᙵᓪᓗᓂ ᐅᖃᖃᑎᒌᒍᑎᒃᓴᑦ',
+    ko: '함께 나누는 이야기 질문',
+    uk: 'Запитання для обговорення в групі',
   },
   subtitle: {
     fr: 'Pour amorcer l’échange avec des enfants de 4 à 8 ans',
@@ -29,6 +33,8 @@ export const DISCUSSION_UI: {
     pt: 'Para iniciar a conversa com crianças dos 4 aos 8 anos',
     ar: 'لفتح باب الحوار مع الأطفال من عمر 4 إلى 8 سنوات',
     iu: 'ᐅᖃᖃᑎᒌᖕᓂᕐᒥᒃ ᐱᒋᐊᖅᑎᑦᑎᔾᔪᑎ ᓄᑕᖅᑲᓄᑦ 4-ᒥᑦ 8-ᒧᑦ ᐅᑭᐅᓕᖕᓄᑦ',
+    ko: '만 4~8세 어린이와 대화를 시작하기 위한 질문',
+    uk: 'Щоб розпочати бесіду з дітьми віком від 4 до 8 років',
   },
 };
 
@@ -44,6 +50,8 @@ export const TALE_DISCUSSION_QUESTIONS: Record<string, FullDiscussionQuestionSet
       {
         ...set,
         iu: DISCUSSION_QUESTIONS_IU[id],
+        ko: DISCUSSION_QUESTIONS_KO[id],
+        uk: DISCUSSION_QUESTIONS_UK[id],
       },
     ]),
   );

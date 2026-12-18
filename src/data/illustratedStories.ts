@@ -27,6 +27,18 @@ import {
 } from './translationsIuStoriesPart1';
 import { ILLUSTRATED_STORIES_IU_PART_2 } from './translationsIuStoriesPart2';
 import { ILLUSTRATED_STORIES_IU_PART_3 } from './translationsIuStoriesPart3';
+import {
+  ILLUSTRATED_STORIES_KO_PART_1,
+  type IllustratedStoryKo,
+} from './translationsKoStoriesPart1';
+import { ILLUSTRATED_STORIES_KO_PART_2 } from './translationsKoStoriesPart2';
+import { ILLUSTRATED_STORIES_KO_PART_3 } from './translationsKoStoriesPart3';
+import {
+  ILLUSTRATED_STORIES_UK_PART_1,
+  type IllustratedStoryUk,
+} from './translationsUkStoriesPart1';
+import { ILLUSTRATED_STORIES_UK_PART_2 } from './translationsUkStoriesPart2';
+import { ILLUSTRATED_STORIES_UK_PART_3 } from './translationsUkStoriesPart3';
 
 export type CustomPlateId =
   | 'mamie-sylvette'
@@ -66,7 +78,7 @@ export interface TrilingualIllustratedStory {
   pages: TrilingualIllustratedPage[];
 }
 
-export type SixLangText = Omit<LocalizedText, 'iu'>;
+export type SixLangText = Omit<LocalizedText, 'iu' | 'ko' | 'uk'>;
 
 export interface SixLangIllustratedPage {
   pageNumber: number;
@@ -104,6 +116,8 @@ export interface IllustratedPage {
     ar: string[];
     pt: string[];
     iu: string[];
+    ko: string[];
+    uk: string[];
   };
   highlightQuote?: LocalizedText;
   image?: string;
@@ -128,6 +142,8 @@ export const STORYBOOK_UI = {
     pt: 'Ler o conto ilustrado',
     ar: 'اقرأ الحكاية المصوّرة',
     iu: 'ᐅᖃᓕᒫᕆᑦ ᑎᑎᕋᐅᔭᖅᓯᒪᔪᒥᒃ ᐅᓂᒃᑳᒥᒃ',
+    ko: '그림 동화 읽기',
+    uk: 'Читати ілюстровану казку',
   },
   comingSoonBtn: {
     fr: 'Conte illustré à venir',
@@ -137,6 +153,8 @@ export const STORYBOOK_UI = {
     pt: 'Conto ilustrado em breve',
     ar: 'الحكاية المصوّرة قريبًا',
     iu: 'ᑎᑎᕋᐅᔭᖅᓯᒪᔪᖅ ᐅᓂᒃᑳᖅ ᓴᖅᑭᓛᖅᑐᖅ',
+    ko: '그림 동화 준비 중',
+    uk: 'Ілюстрована казка незабаром',
   },
   pageLabel: {
     fr: 'Page',
@@ -146,6 +164,8 @@ export const STORYBOOK_UI = {
     pt: 'Página',
     ar: 'الصفحة',
     iu: 'ᒪᒃᐱᒐᖅ',
+    ko: '쪽',
+    uk: 'Сторінка',
   },
   ofLabel: {
     fr: 'sur',
@@ -155,6 +175,8 @@ export const STORYBOOK_UI = {
     pt: 'de',
     ar: 'من',
     iu: '/',
+    ko: '/',
+    uk: 'з',
   },
   previousBtn: {
     fr: 'Précédent',
@@ -164,6 +186,8 @@ export const STORYBOOK_UI = {
     pt: 'Anterior',
     ar: 'السابق',
     iu: 'ᓯᕗᓂᐊᓂ',
+    ko: '이전',
+    uk: 'Назад',
   },
   nextBtn: {
     fr: 'Suivant',
@@ -173,6 +197,8 @@ export const STORYBOOK_UI = {
     pt: 'Próxima',
     ar: 'التالي',
     iu: 'ᑐᒡᓕᐊ',
+    ko: '다음',
+    uk: 'Далі',
   },
   returnBtn: {
     fr: 'Retour',
@@ -182,6 +208,8 @@ export const STORYBOOK_UI = {
     pt: 'Voltar',
     ar: 'العودة',
     iu: 'ᐅᑎᕆᑦ',
+    ko: '돌아가기',
+    uk: 'Назад до казки',
   },
   keyboardHint: {
     fr: 'Utilisez les flèches du clavier ou les boutons ci-dessous pour tourner les pages.',
@@ -191,6 +219,8 @@ export const STORYBOOK_UI = {
     pt: 'Use as setas do teclado ou os botões abaixo para virar as páginas.',
     ar: 'استخدم أسهم لوحة المفاتيح أو الأزرار أدناه لتقليب الصفحات.',
     iu: 'ᐊᑐᕆᑦ ᓇᕿᑦᑕᕈᑎᒥ ᓇᓗᓇᐃᒃᑯᑕᕐᓂᒃ ᐅᕝᕙᓘᓐᓃᑦ ᓇᕿᑦᑕᒐᕐᓂᒃ ᐊᑖᓂ ᒪᒃᐱᒐᕐᓂᒃ ᐊᓯᔾᔩᖁᓪᓗᑎᑦ.',
+    ko: '키보드 화살표 키나 아래 버튼을 사용해 페이지를 넘길 수 있습니다.',
+    uk: 'Використовуйте клавіші зі стрілками або кнопки нижче, щоб гортати сторінки.',
   },
   adaptedFromVideo: {
     fr: 'Adaptation illustrée d’après la capsule vidéo Petites sagesses',
@@ -200,6 +230,8 @@ export const STORYBOOK_UI = {
     pt: 'Adaptação ilustrada baseada no episódio em vídeo de Petites sagesses',
     ar: 'اقتباس مصوّر مستوحى من حلقة الفيديو لحكم صغيرة',
     iu: 'ᑎᑎᕋᐅᔭᖅᓯᒪᔪᖅ ᐅᓂᒃᑳᖅ ᒪᓕᒃᖢᒍ ᑕᕐᕆᔭᐅᑎ ᓯᓚᑐᓂᕋᓛᑦ',
+    ko: 'Petites sagesses 영상 에피소드를 바탕으로 한 그림 동화 각색',
+    uk: 'Ілюстрована адаптація за мотивами відеоепізоду Petites sagesses',
   },
   listenPageBtn: {
     fr: 'Écouter cette page',
@@ -209,6 +241,8 @@ export const STORYBOOK_UI = {
     pt: 'Ouvir esta página',
     ar: 'استمع إلى هذه الصفحة',
     iu: 'ᓈᓚᒍᒃ ᑖᓐᓇ ᒪᒃᐱᒐᖅ',
+    ko: '이 페이지 듣기',
+    uk: 'Слухати цю сторінку',
   },
   stopReadingBtn: {
     fr: 'Arrêter la lecture',
@@ -218,6 +252,8 @@ export const STORYBOOK_UI = {
     pt: 'Parar leitura',
     ar: 'إيقاف القراءة',
     iu: 'ᓄᖅᑲᖅᑎᒍᒃ ᐅᖃᓕᒫᕐᓂᖅ',
+    ko: '읽기 멈추기',
+    uk: 'Зупинити читання',
   },
 };
 
@@ -1513,12 +1549,26 @@ const ALL_STORIES_IU: Record<string, IllustratedStoryIu> = {
   ...ILLUSTRATED_STORIES_IU_PART_3,
 };
 
+const ALL_STORIES_KO: Record<string, IllustratedStoryKo> = {
+  ...ILLUSTRATED_STORIES_KO_PART_1,
+  ...ILLUSTRATED_STORIES_KO_PART_2,
+  ...ILLUSTRATED_STORIES_KO_PART_3,
+};
+
+const ALL_STORIES_UK: Record<string, IllustratedStoryUk> = {
+  ...ILLUSTRATED_STORIES_UK_PART_1,
+  ...ILLUSTRATED_STORIES_UK_PART_2,
+  ...ILLUSTRATED_STORIES_UK_PART_3,
+};
+
 function hydrateIllustratedStory(
   story: TrilingualIllustratedStory,
   deStory: IllustratedStoryDe,
   arStory: IllustratedStoryAr,
   ptStory: IllustratedStoryPt,
   iuStory: IllustratedStoryIu,
+  koStory: IllustratedStoryKo,
+  ukStory: IllustratedStoryUk,
 ): IllustratedStory {
   return {
     taleId: story.taleId,
@@ -1528,12 +1578,16 @@ function hydrateIllustratedStory(
       ar: arStory.sourceNote,
       pt: ptStory.sourceNote,
       iu: iuStory.sourceNote,
+      ko: koStory.sourceNote,
+      uk: ukStory.sourceNote,
     },
     pages: story.pages.map((page, index) => {
       const dePage = deStory.pages[index];
       const arPage = arStory.pages[index];
       const ptPage = ptStory.pages[index];
       const iuPage = iuStory.pages[index];
+      const koPage = koStory.pages[index];
+      const ukPage = ukStory.pages[index];
       return {
         pageNumber: page.pageNumber,
         chapterTitle: {
@@ -1542,6 +1596,8 @@ function hydrateIllustratedStory(
           ar: arPage.chapterTitle,
           pt: ptPage.chapterTitle,
           iu: iuPage.chapterTitle,
+          ko: koPage.chapterTitle,
+          uk: ukPage.chapterTitle,
         },
         paragraphs: {
           ...page.paragraphs,
@@ -1549,6 +1605,8 @@ function hydrateIllustratedStory(
           ar: arPage.paragraphs,
           pt: ptPage.paragraphs,
           iu: iuPage.paragraphs,
+          ko: koPage.paragraphs,
+          uk: ukPage.paragraphs,
         },
         highlightQuote: page.highlightQuote
           ? {
@@ -1557,6 +1615,8 @@ function hydrateIllustratedStory(
               ar: arPage.highlightQuote ?? '',
               pt: ptPage.highlightQuote ?? '',
               iu: iuPage.highlightQuote ?? '',
+              ko: koPage.highlightQuote ?? '',
+              uk: ukPage.highlightQuote ?? '',
             }
           : undefined,
         image: page.image,
@@ -1567,6 +1627,8 @@ function hydrateIllustratedStory(
           ar: arPage.imageAlt,
           pt: ptPage.imageAlt,
           iu: iuPage.imageAlt,
+          ko: koPage.imageAlt,
+          uk: ukPage.imageAlt,
         },
         caption: {
           ...page.caption,
@@ -1574,6 +1636,8 @@ function hydrateIllustratedStory(
           ar: arPage.caption,
           pt: ptPage.caption,
           iu: iuPage.caption,
+          ko: koPage.caption,
+          uk: ukPage.caption,
         },
       };
     }),
@@ -1583,38 +1647,54 @@ function hydrateIllustratedStory(
 function hydrateSixLangStory(
   story: SixLangIllustratedStory,
   iuStory: IllustratedStoryIu,
+  koStory: IllustratedStoryKo,
+  ukStory: IllustratedStoryUk,
 ): IllustratedStory {
   return {
     taleId: story.taleId,
     sourceNote: {
       ...story.sourceNote,
       iu: iuStory.sourceNote,
+      ko: koStory.sourceNote,
+      uk: ukStory.sourceNote,
     },
     pages: story.pages.map((page, index) => {
       const iuPage = iuStory.pages[index];
+      const koPage = koStory.pages[index];
+      const ukPage = ukStory.pages[index];
       return {
         ...page,
         chapterTitle: {
           ...page.chapterTitle,
           iu: iuPage.chapterTitle,
+          ko: koPage.chapterTitle,
+          uk: ukPage.chapterTitle,
         },
         paragraphs: {
           ...page.paragraphs,
           iu: iuPage.paragraphs,
+          ko: koPage.paragraphs,
+          uk: ukPage.paragraphs,
         },
         highlightQuote: page.highlightQuote
           ? {
               ...page.highlightQuote,
               iu: iuPage.highlightQuote ?? '',
+              ko: koPage.highlightQuote ?? '',
+              uk: ukPage.highlightQuote ?? '',
             }
           : undefined,
         imageAlt: {
           ...page.imageAlt,
           iu: iuPage.imageAlt,
+          ko: koPage.imageAlt,
+          uk: ukPage.imageAlt,
         },
         caption: {
           ...page.caption,
           iu: iuPage.caption,
+          ko: koPage.caption,
+          uk: ukPage.caption,
         },
       };
     }),
@@ -1641,13 +1721,15 @@ export const ILLUSTRATED_STORIES: Record<string, IllustratedStory> = {
         ALL_STORIES_AR[id],
         ALL_STORIES_PT[id],
         ALL_STORIES_IU[id],
+        ALL_STORIES_KO[id],
+        ALL_STORIES_UK[id],
       ),
     ]),
   ),
   ...Object.fromEntries(
     Object.entries(SIX_LANG_ILLUSTRATED_STORIES).map(([id, story]) => [
       id,
-      hydrateSixLangStory(story, ALL_STORIES_IU[id]),
+      hydrateSixLangStory(story, ALL_STORIES_IU[id], ALL_STORIES_KO[id], ALL_STORIES_UK[id]),
     ]),
   ),
 };

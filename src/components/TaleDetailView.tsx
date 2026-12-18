@@ -10,6 +10,11 @@ import {
 } from 'lucide-react';
 import { DISCUSSION_UI, getTaleDiscussionQuestions } from '../data/discussionQuestions';
 import { STORYBOOK_UI, hasIllustratedStory } from '../data/illustratedStories';
+import {
+  PARTICIPANTS_UI,
+  getTaleChildGuest,
+  getTaleParticipants,
+} from '../data/taleParticipants';
 import { Language, TALES, Tale, UI_COPY } from '../data/tales';
 import { useSpeechReader } from '../hooks/useSpeechReader';
 import { OwlEmblem } from './OwlEmblem';
@@ -36,6 +41,8 @@ export function TaleDetailView({
   const nextTale = TALES[(currentIndex + 1) % TALES.length];
   const illustratedAvailable = hasIllustratedStory(tale.id);
   const discussionQuestions = getTaleDiscussionQuestions(tale.id, lang);
+  const participants = getTaleParticipants(tale.id);
+  const exactChildGuest = getTaleChildGuest(tale.id);
   const { isSupported, isSpeaking, speak, stop } = useSpeechReader(lang, tale.id);
 
   const handleToggleSpeech = () => {
@@ -59,10 +66,15 @@ export function TaleDetailView({
               ? 'سيلفي بيلو (سيلفيت البومة)'
               : lang === 'iu'
                 ? 'ᓯᐅᕕ ᐱᓗ (ᓯᐅᕙᑦ ᐅᒃᐱᒃ)'
-                : tale.authors.host;
+                : lang === 'ko'
+                  ? '실비 벨로 (부엉이 실베트)'
+                  : lang === 'uk'
+                    ? 'Сільві Белло (Сова Сільветта)'
+                    : tale.authors.host;
 
   const localizedChildGuest =
-    tale.authors.childGuest === 'Enfant invité·e de la série Festilou'
+    exactChildGuest ??
+    (tale.authors.childGuest === 'Enfant invité·e de la série Festilou'
       ? lang === 'en'
         ? 'Guest child (Festilou series)'
         : lang === 'es'
@@ -75,8 +87,12 @@ export function TaleDetailView({
                 ? 'طفل ضيف (سلسلة فيستيلو)'
                 : lang === 'iu'
                   ? 'ᓄᑕᕋᖅ ᖃᐃᖁᔭᐅᔪᖅ (Festilou)'
-                  : tale.authors.childGuest
-      : tale.authors.childGuest;
+                  : lang === 'ko'
+                    ? '초대 어린이 (Festilou 시리즈)'
+                    : lang === 'uk'
+                      ? 'Запрошена дитина (серія Festilou)'
+                      : tale.authors.childGuest
+      : tale.authors.childGuest);
 
   return (
     <article className="editorial-fade max-w-6xl mx-auto px-5 sm:px-8 pt-8 pb-20 sm:pt-12 sm:pb-28">
@@ -149,9 +165,9 @@ export function TaleDetailView({
               <p className="mt-1.5 font-serif italic text-lg sm:text-xl leading-relaxed text-[#1C1917]">
                 {lang === 'de'
                   ? `„${tale.wisdomQuestion[lang]}“`
-                  : lang === 'en' || lang === 'pt' || lang === 'iu'
+                  : lang === 'en' || lang === 'pt' || lang === 'iu' || lang === 'ko'
                     ? `“${tale.wisdomQuestion[lang]}”`
-                    : lang === 'ar'
+                    : lang === 'ar' || lang === 'uk'
                       ? `«${tale.wisdomQuestion[lang]}»`
                       : `« ${tale.wisdomQuestion[lang]} »`}
               </p>
@@ -223,7 +239,7 @@ export function TaleDetailView({
                 <p
                   key={index}
                   className={
-                    index === 0 && lang !== 'ar' && lang !== 'iu'
+                    index === 0 && lang !== 'ar' && lang !== 'iu' && lang !== 'ko'
                       ? 'first-letter:font-serif first-letter:text-5xl first-letter:font-medium first-letter:text-[#1E3A5F] first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-[0.85]'
                       : ''
                   }
@@ -381,10 +397,67 @@ export function TaleDetailView({
         </div>
       </div>
 
+      {/* Participating Artists Studio Portraits */}
+      {participants.length > 0 && (
+        <section
+          aria-labelledby="participants-heading"
+          className="mt-14 pt-10 border-t border-stone-200/80"
+        >
+          <div className="max-w-2xl">
+            <h2
+              id="participants-heading"
+              className="font-serif text-2xl sm:text-[1.75rem] font-medium tracking-tight text-[#1C1917]"
+            >
+              {PARTICIPANTS_UI.heading[lang]}
+            </h2>
+            <p className="mt-1.5 text-xs sm:text-[13px] text-stone-500">
+              {PARTICIPANTS_UI.subtitle[lang]}
+            </p>
+          </div>
+
+          <div
+            className={`mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6 ${
+              participants.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 max-w-3xl'
+            }`}
+          >
+            {participants.map((participant) => (
+              <figure
+                key={`${tale.id}-${participant.name}`}
+                tabIndex={0}
+                title={`${participant.name} — ${participant.copyright}`}
+                className="group relative bg-[#EFECE4] border border-stone-200/90 rounded-xl p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F]"
+              >
+                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg bg-[#E6E0D3]">
+                  <SafeImage
+                    src={participant.photoUrl}
+                    alt={`${participant.name} (${PARTICIPANTS_UI.roles[participant.role][lang]}) — ${participant.copyright}`}
+                    fallbackTitle={participant.name}
+                    className="w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03] group-focus-within:scale-[1.03]"
+                  />
+
+                  {/* Hover & Focus Overlay with Participant Name and Photo Copyright */}
+                  <figcaption className="pointer-events-none absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-[#1C1917]/90 via-[#1C1917]/45 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 group-focus:opacity-100 transition-opacity duration-200">
+                    <span className="text-[11px] font-medium text-stone-300">
+                      {PARTICIPANTS_UI.roles[participant.role][lang]}
+                    </span>
+                    <span className="mt-0.5 font-serif text-lg font-medium leading-snug text-white">
+                      {participant.name}
+                    </span>
+                    <span className="mt-1 text-xs text-stone-200/95">
+                      {participant.location} · {participant.copyright}
+                    </span>
+                  </figcaption>
+                </div>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Fluid Previous / Next Tale Navigation */}
       <nav
         aria-label="Tales pagination"
-        className="mt-16 pt-8 border-t border-stone-200/80 grid grid-cols-1 sm:grid-cols-2 gap-6"
+        className="mt-14 pt-8 border-t border-stone-200/80 grid grid-cols-1 sm:grid-cols-2 gap-6"
       >
         <button
           type="button"

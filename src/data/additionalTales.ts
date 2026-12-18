@@ -4,7 +4,9 @@ import type { ListenLink, Tale, TaleCategory, TrilingualText } from './tales';
 import { ADDITIONAL_TALES_DE } from './translationsDeAdditionalTales';
 import { TALES_AR } from './translationsArTales';
 import { TALES_IU } from './translationsIuTales';
+import { TALES_KO } from './translationsKoTales';
 import { TALES_PT } from './translationsPtTales';
+import { TALES_UK } from './translationsUkTales';
 
 interface CompactTaleSeed {
   id: string;
@@ -41,6 +43,8 @@ function hydrateAdditionalTales(
     const ar = TALES_AR[seed.id];
     const pt = TALES_PT[seed.id];
     const iu = TALES_IU[seed.id];
+    const ko = TALES_KO[seed.id];
+    const uk = TALES_UK[seed.id];
     return {
       id: seed.id,
       slug: seed.slug,
@@ -50,15 +54,41 @@ function hydrateAdditionalTales(
       ageRange: '4–8',
       image: seed.image ?? '',
       artworkPlate: seed.artworkPlate,
-      title: { ...seed.title, de: de.title, ar: ar.title, pt: pt.title, iu: iu.title },
-      origin: { ...seed.origin, de: de.origin, ar: ar.origin, pt: pt.origin, iu: iu.origin },
-      teaser: { ...seed.teaser, de: de.teaser, ar: ar.teaser, pt: pt.teaser, iu: iu.teaser },
+      title: {
+        ...seed.title,
+        de: de.title,
+        ar: ar.title,
+        pt: pt.title,
+        iu: iu.title,
+        ko: ko.title,
+        uk: uk.title,
+      },
+      origin: {
+        ...seed.origin,
+        de: de.origin,
+        ar: ar.origin,
+        pt: pt.origin,
+        iu: iu.origin,
+        ko: ko.origin,
+        uk: uk.origin,
+      },
+      teaser: {
+        ...seed.teaser,
+        de: de.teaser,
+        ar: ar.teaser,
+        pt: pt.teaser,
+        iu: iu.teaser,
+        ko: ko.teaser,
+        uk: uk.teaser,
+      },
       summaryParagraphs: {
         ...seed.summaryParagraphs,
         de: de.summaryParagraphs,
         ar: ar.summaryParagraphs,
         pt: pt.summaryParagraphs,
         iu: iu.summaryParagraphs,
+        ko: ko.summaryParagraphs,
+        uk: uk.summaryParagraphs,
       },
       wisdomTheme: {
         ...seed.wisdomTheme,
@@ -66,6 +96,8 @@ function hydrateAdditionalTales(
         ar: ar.wisdomTheme,
         pt: pt.wisdomTheme,
         iu: iu.wisdomTheme,
+        ko: ko.wisdomTheme,
+        uk: uk.wisdomTheme,
       },
       wisdomQuestion: {
         ...seed.wisdomQuestion,
@@ -73,6 +105,8 @@ function hydrateAdditionalTales(
         ar: ar.wisdomQuestion,
         pt: pt.wisdomQuestion,
         iu: iu.wisdomQuestion,
+        ko: ko.wisdomQuestion,
+        uk: uk.wisdomQuestion,
       },
       imageAlt: {
         ...seed.imageAlt,
@@ -80,6 +114,8 @@ function hydrateAdditionalTales(
         ar: ar.imageAlt,
         pt: pt.imageAlt,
         iu: iu.imageAlt,
+        ko: ko.imageAlt,
+        uk: uk.imageAlt,
       },
       plateCaption: {
         ...seed.plateCaption,
@@ -87,6 +123,8 @@ function hydrateAdditionalTales(
         ar: ar.plateCaption,
         pt: pt.plateCaption,
         iu: iu.plateCaption,
+        ko: ko.plateCaption,
+        uk: uk.plateCaption,
       },
       authors: {
         storyteller: seed.storyteller,
@@ -96,6 +134,8 @@ function hydrateAdditionalTales(
           ar: ar.sourceOrAdaptation,
           pt: pt.sourceOrAdaptation,
           iu: iu.sourceOrAdaptation,
+          ko: ko.sourceOrAdaptation,
+          uk: uk.sourceOrAdaptation,
         },
         host: 'Sylvi Belleau (Sylvette la chouette)',
         childGuest: DEFAULT_CHILD_GUEST,

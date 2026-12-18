@@ -253,7 +253,7 @@ export function IllustratedStoryView({
               <p
                 key={idx}
                 className={
-                  idx === 0 && lang !== 'ar' && lang !== 'iu'
+                  idx === 0 && lang !== 'ar' && lang !== 'iu' && lang !== 'ko'
                     ? 'first-letter:font-serif first-letter:text-5xl first-letter:font-medium first-letter:text-[#1E3A5F] first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-[0.85]'
                     : ''
                 }

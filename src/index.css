@@ -30,6 +30,16 @@
     --font-sans: "Noto Sans Canadian Aboriginal", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   }
 
+  html[lang="ko"] {
+    --font-serif: "Noto Serif KR", "Fraunces", Georgia, serif;
+    --font-sans: "Noto Sans KR", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  html[lang="uk"] {
+    --font-serif: "Lora", Georgia, "Times New Roman", serif;
+    --font-sans: "Noto Sans", system-ui, -apple-system, sans-serif;
+  }
+
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
     text-wrap: balance;

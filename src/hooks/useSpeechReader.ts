@@ -9,6 +9,8 @@ const LANG_LOCALES: Record<Language, string[]> = {
   pt: ['pt-BR', 'pt-PT', 'pt'],
   ar: ['ar-SA', 'ar-EG', 'ar'],
   iu: ['iu-Cans-CA', 'iu-CA', 'iu'],
+  ko: ['ko-KR', 'ko'],
+  uk: ['uk-UA', 'uk'],
 };
 
 function pickVoice(voices: SpeechSynthesisVoice[], lang: Language): SpeechSynthesisVoice | null {

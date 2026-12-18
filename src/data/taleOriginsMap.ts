@@ -18,6 +18,8 @@ export const WORLD_MAP_UI = {
     pt: 'Mapa-múndi',
     ar: 'خريطة العالم',
     iu: 'ᓄᓇᕐᔪᐊᑉ ᓄᓇᙳᐊᖓ',
+    ko: '세계 지도',
+    uk: 'Карта світу',
   },
   kicker: {
     fr: 'Atlas des traditions orales',
@@ -27,6 +29,8 @@ export const WORLD_MAP_UI = {
     pt: 'Atlas das tradições orais',
     ar: 'أطلس التراث الشفهي',
     iu: 'ᓄᓇᙳᐊᖅ ᐅᓂᒃᑳᖅᑐᐊᓂᑦ ᐃᓕᖅᑯᓯᑐᖃᕐᓂᑦ',
+    ko: '구전 전통의 세계 지도',
+    uk: 'Атлас усних традицій',
   },
   heading: {
     fr: 'Aux quatre coins du monde, les origines des contes traditionnels',
@@ -36,6 +40,8 @@ export const WORLD_MAP_UI = {
     pt: 'Pelos quatro cantos do mundo: as origens dos contos tradicionais',
     ar: 'في أرجاء العالم: الأصول الجغرافية للحكايات التراثية',
     iu: 'ᓄᓇᕐᔪᐊᓕᒫᒥ, ᐅᓂᒃᑳᖅᑐᐊᑦ ᐱᒋᐊᕐᕕᖏᑦ',
+    ko: '세계 곳곳에서 전해 내려온 전래동화의 고향',
+    uk: 'З усіх куточків світу: походження наших народних казок',
   },
   intro: {
     fr: 'Cliquez sur un point de la carte pour découvrir l’illustration et le titre du conte traditionnel, puis cliquez sur l’image ou le titre pour ouvrir sa fiche complète.',
@@ -45,6 +51,8 @@ export const WORLD_MAP_UI = {
     pt: 'Clique em qualquer ponto do mapa para ver a ilustração e o título do conto tradicional e depois clique na imagem ou no título para abrir a página completa.',
     ar: 'انقر على أي نقطة في الخريطة لعرض صورة الحكاية التراثية وعنوانها، ثم انقر على الصورة أو العنوان لفتح صفحة الحكاية الكاملة.',
     iu: 'ᓇᕿᓪᓗᒍ ᓇᓕᐊᒃ ᓇᓗᓇᐃᒃᑯᑕᖅ ᓄᓇᙳᐊᒥ ᑕᑯᖁᓪᓗᑎᑦ ᑎᑎᕋᐅᔭᖅᓯᒪᔪᒥᒃ ᐊᑎᖓᓂᒡᓗ ᐅᓂᒃᑳᖅᑐᐊᑉ, ᓇᕿᓪᓗᒍᓗ ᐊᔾᔨᙳᐊᖅ ᐊᑎᖓᓘᓐᓃᑦ ᒪᑐᐃᖁᓪᓗᒍ ᒪᒃᐱᒐᖓ.',
+    ko: '지도 위의 지점을 클릭해 전래동화의 일러스트와 제목을 미리 보고, 그림이나 제목을 누르면 전체 이야기 페이지로 이동합니다.',
+    uk: 'Натисніть будь-яку точку на карті, щоб побачити ілюстрацію та назву народної казки, а потім натисніть на зображення чи назву, щоб відкрити її повну сторінку.',
   },
   openTaleHint: {
     fr: 'Ouvrir la fiche du conte',
@@ -54,6 +62,8 @@ export const WORLD_MAP_UI = {
     pt: 'Abrir a página do conto',
     ar: 'افتح صفحة الحكاية',
     iu: 'ᒪᑐᐃᕈᒃ ᐅᓂᒃᑳᑉ ᒪᒃᐱᒐᖓ',
+    ko: '이야기 페이지 열기',
+    uk: 'Відкрити сторінку казки',
   },
   talesCountLabel: {
     fr: 'contes traditionnels situés',
@@ -63,6 +73,8 @@ export const WORLD_MAP_UI = {
     pt: 'contos tradicionais mapeados',
     ar: 'حكاية تراثية على الخريطة',
     iu: 'ᐅᓂᒃᑳᖅᑐᐊᑦ ᓄᓇᙳᐊᒦᑦᑐᑦ',
+    ko: '편의 전래동화 표시됨',
+    uk: 'народних казок на карті',
   },
   regions: {
     world: {
@@ -73,6 +85,8 @@ export const WORLD_MAP_UI = {
       pt: 'Mundo inteiro',
       ar: 'العالم بأسره',
       iu: 'ᓄᓇᕐᔪᐊᓕᒫᖅ',
+      ko: '전 세계',
+      uk: 'Увесь світ',
     },
     americas: {
       fr: 'Amériques',
@@ -82,6 +96,8 @@ export const WORLD_MAP_UI = {
       pt: 'Américas',
       ar: 'الأمريكيتان',
       iu: 'ᐊᒥᐊᓕᑲᐃᑦ',
+      ko: '아메리카',
+      uk: 'Америка',
     },
     europe: {
       fr: 'Europe',
@@ -91,6 +107,8 @@ export const WORLD_MAP_UI = {
       pt: 'Europa',
       ar: 'أوروبا',
       iu: 'ᔫᕈᑉ',
+      ko: '유럽',
+      uk: 'Європа',
     },
     africaAsia: {
       fr: 'Afrique & Asie',
@@ -100,6 +118,8 @@ export const WORLD_MAP_UI = {
       pt: 'África e Ásia',
       ar: 'إفريقيا وآسيا',
       iu: 'ᐊᕗᕆᑲ ᐊᒻᒪ ᐋᓯᐊ',
+      ko: '아프리카·아시아',
+      uk: 'Африка та Азія',
     },
   },
   missingKeyNotice: {
@@ -110,6 +130,8 @@ export const WORLD_MAP_UI = {
     pt: 'O mapa interativo requer uma chave configurada do Google Maps Platform.',
     ar: 'تتطلب الخريطة التفاعلية مفتاح Google Maps Platform مهيّأ.',
     iu: 'ᓄᓇᙳᐊᖅ ᐊᑐᕈᓐᓇᖁᓪᓗᒍ ᐱᔭᕆᐊᖃᖅᐳᖅ Google Maps Platform ᒪᑐᐃᕈᑎᖓᓂᒃ.',
+    ko: '인터랙티브 지도를 표시하려면 Google Maps Platform 키 설정이 필요합니다.',
+    uk: 'Для інтерактивної карти потрібен налаштований ключ Google Maps Platform.',
   },
 } as const;
 
@@ -125,6 +147,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Île d’Orléans, Quebec (Canadá)',
       ar: 'جزيرة أورليان، كيبيك (كندا)',
       iu: 'ᐄᓪ ᑐᐊᕐᓕᐋᓐ, ᑯᐯᒃ (ᑲᓇᑕ)',
+      ko: '오를레앙섬, 퀘벡 (캐나다)',
+      uk: 'Іль-д’Орлеан, Квебек (Канада)',
     },
   },
   {
@@ -138,6 +162,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Guna Yala, Panamá',
       ar: 'غونا يالا، بنما',
       iu: 'ᒍᓇ ᔭᓚ, ᐸᓇᒫ',
+      ko: '구나 얄라, 파나마',
+      uk: 'Гуна-Яла, Панама',
     },
   },
   {
@@ -151,6 +177,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Rússia (florestas do noroeste)',
       ar: 'روسيا (غابات الشمال الغربي)',
       iu: 'ᕋᓴ (ᐅᐊᖕᓇᖅ-ᐱᖓᖕᓇᖅ ᓇᐹᖅᑐᓕᒃ)',
+      ko: '러시아 (북서부 숲지대)',
+      uk: 'Північно-західні ліси (Східна Європа)',
     },
   },
   {
@@ -164,6 +192,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Inglaterra (Europa Ocidental)',
       ar: 'إنجلترا (أوروبا الغربية)',
       iu: 'ᐃᖕᓚᓐ (ᔫᕈᑉ ᐱᖓᖕᓇᖓ)',
+      ko: '잉글랜드 (서유럽)',
+      uk: 'Англія (Західна Європа)',
     },
   },
   {
@@ -177,6 +207,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Rússia (vale do Volga)',
       ar: 'روسيا (وادي الفولغا)',
       iu: 'ᕋᓴ (ᕘᓪᑲ ᑰᖓ)',
+      ko: '러시아 (볼가강 유역)',
+      uk: 'Східнослов’янська традиція (Поволжя)',
     },
   },
   {
@@ -190,6 +222,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Vale do Loire, França',
       ar: 'وادي اللوار، فرنسا',
       iu: 'ᓗᐊᕐ ᑰᖓ, ᕗᕌᓐᔅ',
+      ko: '루아르 계곡, 프랑스',
+      uk: 'Долина Луари, Франція',
     },
   },
   {
@@ -203,6 +237,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Andes, Equador',
       ar: 'جبال الأنديز، الإكوادور',
       iu: 'ᐋᓐᑏᔅ ᖃᖅᑲᖏᑦ, ᐃᑯᐊᑐᕐ',
+      ko: '안데스 산맥, 에콰도르',
+      uk: 'Анди, Еквадор',
     },
   },
   {
@@ -216,6 +252,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Escandinávia (florestas do norte)',
       ar: 'إسكندنافيا (الغابات الشمالية)',
       iu: 'ᓯᑲᓐᑎᓃᕕᐊ (ᐅᐊᖕᓇᖅ ᓇᐹᖅᑐᓕᒃ)',
+      ko: '스칸디나비아 (북유럽 숲지대)',
+      uk: 'Скандинавія (північні ліси)',
     },
   },
   {
@@ -229,6 +267,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'África Ocidental',
       ar: 'غرب إفريقيا',
       iu: 'ᐊᕗᕆᑲ ᐱᖓᖕᓇᖓ',
+      ko: '서아프리카',
+      uk: 'Західна Африка',
     },
   },
   {
@@ -242,6 +282,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Tunísia (Túnis / Sidi Bou Said)',
       ar: 'تونس (تونس / سيدي بوسعيد)',
       iu: 'ᑐᓃᓯᐊ (ᑐᓂᔅ / ᓯᑎ ᐳ ᓴᐄᑦ)',
+      ko: '튀니지 (튀니스 / 시디 부 사이드)',
+      uk: 'Туніс (Туніс / Сіді-Бу-Саїд)',
     },
   },
   {
@@ -255,6 +297,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Ilha da Tartaruga (Odanak, Quebec)',
       ar: 'جزيرة السلحفاة (أوداناك، كيبيك)',
       iu: 'ᑐᑐᓪ ᕿᑭᖅᑕᖅ (ᐅᑕᓇᒃ, ᑯᐯᒃ)',
+      ko: '거북섬 (오다나크, 퀘벡)',
+      uk: 'Острів Черепахи (Оданак, Квебек)',
     },
   },
   {
@@ -268,6 +312,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Haiti',
       ar: 'هايتي',
       iu: 'ᕼᐊᐃᑎ',
+      ko: '아이티',
+      uk: 'Гаїті',
     },
   },
   {
@@ -281,6 +327,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Grécia (bacia do Mediterrâneo)',
       ar: 'اليونان (حوض المتوسط)',
       iu: 'ᒍᕇᔅ (ᒥᑎᑐᕇᓂᐊᓐ ᑕᕆᐅᖓ)',
+      ko: '그리스 (지중해 유역)',
+      uk: 'Греція (Середземномор’я)',
     },
   },
   {
@@ -294,6 +342,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Anatólia (Oriente)',
       ar: 'الأناضول (المشرق)',
       iu: 'ᐊᓇᑑᓕᐊ (ᑲᓇᖕᓇᖅ)',
+      ko: '아나톨리아 (근동)',
+      uk: 'Анатолія (Близький Схід)',
     },
   },
   {
@@ -307,6 +357,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Índia (tradição do Panchatantra)',
       ar: 'الهند (تراث البانشاتانترا)',
       iu: 'ᐃᓐᑎᐊ (ᐸᓐᓴᑕᓐᑐᕋ ᐃᓕᖅᑯᓯᑐᖃᖅ)',
+      ko: '인도 (판차탄트라 전통)',
+      uk: 'Індія (традиція Панчатантри)',
     },
   },
   {
@@ -320,6 +372,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Guadalupe (Caribe francófono)',
       ar: 'غوادلوب (الكاريبي الفرنكوفوني)',
       iu: 'ᒍᐊᑕᓘᑉ (ᑲᕆᐱᐊᓐ ᕿᑭᖅᑕᖏᑦ)',
+      ko: '과들루프 (프랑스어권 카리브해)',
+      uk: 'Гваделупа (франкомовні Кариби)',
     },
   },
   {
@@ -333,6 +387,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Península Acadiana, Nova Brunswick',
       ar: 'شبه جزيرة أكاديا، نيو برونزويك',
       iu: 'ᐊᑲᑎᐊ, ᓂᐅ ᐳᕋᓐᔅᐅᐃᒃ',
+      ko: '아카디아 반도, 뉴브런즈윅',
+      uk: 'Акадійський півострів, Нью-Брансвік',
     },
   },
   {
@@ -346,6 +402,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Europa Central',
       ar: 'أوروبا الوسطى',
       iu: 'ᔫᕈᑉ ᕿᑎᖓ',
+      ko: '중앙유럽',
+      uk: 'Центральна Європа',
     },
   },
   {
@@ -359,6 +417,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Vaudreuil, Quebec (Canadá)',
       ar: 'فودروي، كيبيك (كندا)',
       iu: 'ᕚᑐᕈᐃ, ᑯᐯᒃ (ᑲᓇᑕ)',
+      ko: '보드뢰이, 퀘벡 (캐나다)',
+      uk: 'Водрей, Квебек (Канада)',
     },
   },
   {
@@ -372,6 +432,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Norte de Marrocos (tradição sefardita)',
       ar: 'شمال المغرب (التراث السفارديم)',
       iu: 'ᒪᕌᑯ ᐅᐊᖕᓇᖓ (ᓯᐸᕋᑎᒃ ᐃᓕᖅᑯᓯᑐᖃᖅ)',
+      ko: '모로코 북부 (세파르딤 전통)',
+      uk: 'Північне Марокко (сефардська традиція)',
     },
   },
   {
@@ -385,6 +447,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Normandia, França',
       ar: 'نورماندي، فرنسا',
       iu: 'ᓄᕐᒪᓐᑎ, ᕗᕌᓐᔅ',
+      ko: '노르망디, 프랑스',
+      uk: 'Нормандія, Франція',
     },
   },
   {
@@ -398,6 +462,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'África Central',
       ar: 'إفريقيا الوسطى',
       iu: 'ᐊᕗᕆᑲ ᕿᑎᖓ',
+      ko: '중앙아프리카',
+      uk: 'Центральна Африка',
     },
   },
   {
@@ -411,6 +477,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Ásia Oriental',
       ar: 'شرق آسيا',
       iu: 'ᐋᓯᐊ ᑲᓇᖕᓇᖓ',
+      ko: '동아시아',
+      uk: 'Східна Азія',
     },
   },
   {
@@ -424,6 +492,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'África Oriental',
       ar: 'شرق إفريقيا',
       iu: 'ᐊᕗᕆᑲ ᑲᓇᖕᓇᖓ',
+      ko: '동아프리카',
+      uk: 'Східна Африка',
     },
   },
   {
@@ -437,6 +507,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Europa francófona',
       ar: 'أوروبا الفرنكوفونية',
       iu: 'ᔫᕈᑉ ᐅᐃᕖᑎᑐᑦ ᐅᖃᖅᑐᑦ',
+      ko: '프랑스어권 유럽',
+      uk: 'Франкомовна Європа',
     },
   },
   {
@@ -450,6 +522,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Mi’kma’ki / Acádia (Nova Escócia)',
       ar: 'ميكماكي / أكاديا (نوفا سكوشا)',
       iu: 'ᒥᒃᒫᑭ / ᐊᑲᑎᐊ (ᓅᕙ ᓯᑰᓴ)',
+      ko: '미크마키 / 아카디아 (노바스코샤)',
+      uk: 'Мікмакі / Акадія (Нова Шотландія)',
     },
   },
   {
@@ -463,6 +537,8 @@ export const TRADITIONAL_TALE_ORIGINS: TraditionalTaleOrigin[] = [
       pt: 'Acádia (Nova Brunswick)',
       ar: 'أكاديا (نيو برونزويك)',
       iu: 'ᐊᑲᑎᐊ (ᓂᐅ ᐳᕋᓐᔅᐅᐃᒃ)',
+      ko: '아카디아 (뉴브런즈윅)',
+      uk: 'Акадія (Нью-Брансвік)',
     },
   },
 ];

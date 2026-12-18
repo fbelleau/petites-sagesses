@@ -1,6 +1,6 @@
 import type { Language } from './tales';
 
-export type DiscussionQuestionSet = Omit<Record<Language, [string, string, string]>, 'iu'>;
+export type DiscussionQuestionSet = Omit<Record<Language, [string, string, string]>, 'iu' | 'ko' | 'uk'>;
 
 export const DISCUSSION_QUESTIONS_PART1: Record<string, DiscussionQuestionSet> = {
   '01': {

@@ -3,9 +3,11 @@ import { createAdditionalTales } from './additionalTales';
 import { STORY_IMAGES } from './images';
 import { TALES_AR } from './translationsArTales';
 import { TALES_IU } from './translationsIuTales';
+import { TALES_KO } from './translationsKoTales';
 import { TALES_PT } from './translationsPtTales';
+import { TALES_UK } from './translationsUkTales';
 
-export type Language = 'fr' | 'en' | 'es' | 'de' | 'pt' | 'ar' | 'iu';
+export type Language = 'fr' | 'en' | 'es' | 'de' | 'pt' | 'ar' | 'iu' | 'ko' | 'uk';
 
 export type TaleCategory = 'traditional' | 'creation';
 
@@ -23,6 +25,8 @@ export interface LocalizedText extends QuadrilingualText {
   ar: string;
   pt: string;
   iu: string;
+  ko: string;
+  uk: string;
 }
 
 export interface ListenLink {
@@ -88,6 +92,8 @@ export interface Tale {
     ar: string[];
     pt: string[];
     iu: string[];
+    ko: string[];
+    uk: string[];
   };
   wisdomTheme: LocalizedText;
   wisdomQuestion: LocalizedText;
@@ -114,6 +120,8 @@ export const LANGUAGE_LABELS: Record<Language, { code: string; name: string }> =
   pt: { code: 'PT', name: 'Português' },
   ar: { code: 'AR', name: 'العربية' },
   iu: { code: 'IU', name: 'ᐃᓄᒃᑐᑦ' },
+  ko: { code: 'KO', name: '한국어' },
+  uk: { code: 'UK', name: 'Українська' },
 };
 
 export const UI_COPY = {
@@ -125,11 +133,13 @@ export const UI_COPY = {
     pt: 'Petites sagesses',
     ar: 'حِكَم صغيرة',
     iu: 'ᓯᓚᑐᓂᕋᓛᑦ',
+    ko: '작은 지혜',
+    uk: 'Маленькі мудрості',
   },
   nav: {
-    mission: { fr: 'Mission', en: 'Mission', es: 'Misión', de: 'Mission', pt: 'Missão', ar: 'الرسالة', iu: 'ᐱᓕᕆᐊᖅ' },
-    tales: { fr: 'Les contes', en: 'The Tales', es: 'Los cuentos', de: 'Die Märchen', pt: 'Os contos', ar: 'الحكايات', iu: 'ᐅᓂᒃᑳᑦ' },
-    team: { fr: 'L’équipe', en: 'Creative Team', es: 'El equipo', de: 'Das Team', pt: 'A equipe', ar: 'الفريق', iu: 'ᐱᓕᕆᖃᑎᒌᑦ' },
+    mission: { fr: 'Mission', en: 'Mission', es: 'Misión', de: 'Mission', pt: 'Missão', ar: 'الرسالة', iu: 'ᐱᓕᕆᐊᖅ', ko: '소개', uk: 'Місія' },
+    tales: { fr: 'Les contes', en: 'The Tales', es: 'Los cuentos', de: 'Die Märchen', pt: 'Os contos', ar: 'الحكايات', iu: 'ᐅᓂᒃᑳᑦ', ko: '이야기 목록', uk: 'Казки' },
+    team: { fr: 'L’équipe', en: 'Creative Team', es: 'El equipo', de: 'Das Team', pt: 'A equipe', ar: 'الفريق', iu: 'ᐱᓕᕆᖃᑎᒌᑦ', ko: '제작진', uk: 'Команда' },
     officialSite: {
       fr: 'Berceurs du temps',
       en: 'Berceurs du temps',
@@ -138,6 +148,8 @@ export const UI_COPY = {
       pt: 'Berceurs du temps',
       ar: 'بيرسور دو تان',
       iu: 'Berceurs du temps',
+      ko: 'Berceurs du temps',
+      uk: 'Berceurs du temps',
     },
     languageAriaLabel: {
       fr: 'Choisir la langue',
@@ -147,6 +159,8 @@ export const UI_COPY = {
       pt: 'Selecionar idioma',
       ar: 'اختر اللغة',
       iu: 'ᓂᕈᐊᕆᑦ ᐅᖃᐅᓯᕐᒥᒃ',
+      ko: '언어 선택',
+      uk: 'Обрати мову',
     },
   },
   hero: {
@@ -158,6 +172,8 @@ export const UI_COPY = {
       pt: 'Berceurs du temps · Festilou · Podcast de 4 a 8 anos',
       ar: 'بيرسور دو تان · فيستيلو · حكايات صوتية من 4 إلى 8 سنوات',
       iu: 'Berceurs du temps · Festilou · ᓂᐱᓕᐅᖅᓯᒪᔪᑦ ᐅᓂᒃᑳᑦ 4–8 ᐅᑭᐅᓕᖕᓄᑦ',
+      ko: 'Berceurs du temps · Festilou · 4~8세 어린이 오디오 동화',
+      uk: 'Berceurs du temps · Festilou · Аудіоказки для дітей 4–8 років',
     },
     headline: {
       fr: 'Des contes à écouter pour grandir et mieux vivre ensemble',
@@ -167,6 +183,8 @@ export const UI_COPY = {
       pt: 'Contos para ouvir, imaginar e aprender a conviver melhor',
       ar: 'حكايات مسموعة للنمو والدهشة وحُسن العيش معًا',
       iu: 'ᐅᓂᒃᑳᑦ ᓈᓚᒐᒃᓴᑦ ᐱᕈᖅᐸᓪᓕᐊᓂᕐᒧᑦ ᐱᐅᔪᒥᒡᓗ ᐃᓅᖃᑎᒌᖕᓂᕐᒧᑦ',
+      ko: '함께 듣고 자라며 더 조화롭게 살아가는 법을 배우는 이야기',
+      uk: 'Казки для слухання, подиву та доброго життя разом',
     },
     missionLead: {
       fr: 'Né de la rencontre entre Berceurs du temps et le festival de contes pour la jeunesse Festilou, Petites sagesses offre aux enfants de 4 à 8 ans et à leurs familles un rendez-vous sonore poétique, ludique et philosophique.',
@@ -176,6 +194,8 @@ export const UI_COPY = {
       pt: 'Nascido do encontro entre Berceurs du temps e o festival de contos infantojuvenis Festilou, Petites sagesses oferece às crianças de 4 a 8 anos e às suas famílias um encontro sonoro poético, lúdico e filosófico.',
       ar: 'وُلدت سلسلة «حِكَم صغيرة» من التعاون بين «بيرسور دو تان» ومهرجان حكايات الطفولة «فيستيلو»، لتقدم للأطفال من 4 إلى 8 سنوات وعائلاتهم موعدًا صوتيًا شاعريًا ومرحًا وفلسفيًا.',
       iu: 'ᐱᓕᕆᖃᑎᒌᖕᓂᒃᑯᑦ Berceurs du temps ᐊᒻᒪ Festilou ᓄᑕᖅᑲᓄᑦ ᐅᓂᒃᑳᖅᑐᐊᓕᕆᓂᕐᒧᑦ, ᓯᓚᑐᓂᕋᓛᑦ ᑐᓂᓯᕗᖅ ᓄᑕᖅᑲᓄᑦ 4-ᒥᑦ 8-ᒧᑦ ᐅᑭᐅᓕᖕᓄᑦ ᐃᓚᖏᓐᓄᓪᓗ ᖁᕕᐊᓇᖅᑐᒥᒃ ᓯᓚᑐᔪᒥᒡᓗ ᓈᓚᒐᒃᓴᒥᒃ.',
+      ko: 'Berceurs du temps과 청소년 이야기 축제 Festilou의 만남으로 탄생한 «작은 지혜(Petites sagesses)»는 만 4~8세 어린이와 가족들에게 시적이고 유쾌하며 철학적인 소리 이야기 시간을 선사합니다.',
+      uk: 'Народжена зі співпраці Berceurs du temps і дитячого фестивалю оповідання Festilou, серія «Маленькі мудрості» дарує дітям від 4 до 8 років та їхнім родинам поетичну, грайливу й філософську аудіозустріч.',
     },
     missionBody: {
       fr: 'Dans chaque épisode, une conteuse ou un conteur du Québec ou du Canada francophone partage un conte traditionnel ou de création, suivi d’une conversation complice entre Sylvette la chouette et un enfant invité pour révéler les petites sagesses cachées dans l’histoire.',
@@ -185,6 +205,8 @@ export const UI_COPY = {
       pt: 'Em cada episódio, uma contadora ou um contador de histórias do Quebec ou do Canadá francófono partilha um conto tradicional ou de criação, seguido de uma conversa cúmplice entre Sylvette a coruja e uma criança convidada para revelar as pequenas sabedorias guardadas na história.',
       ar: 'في كل حلقة، يروي حكواتي أو حكواتية من كيبيك أو كندا الفرنكوفونية حكاية تراثية أو مؤلفة، يتبعها حوار دافئ بين سيلفيت البومة وطفل ضيف لاكتشاف الحِكَم الصغيرة المخبأة في القصة.',
       iu: 'ᐊᑐᓂ ᐅᓂᒃᑳᒥ, ᐅᓂᒃᑳᖅᑎ ᑯᐯᖕᒥᑦ ᑲᓇᑕᒥᓪᓘᓐᓃᑦ ᐅᓂᒃᑳᖅᐳᖅ ᐅᓂᒃᑳᖅᑐᐊᒥᒃ ᓄᑖᒥᒡᓘᓐᓃᑦ ᐅᓂᒃᑳᒥᒃ, ᑭᖑᓂᐊᒍᓪᓗ ᓯᐅᕙᑦ ᐅᒃᐱᒃ ᐅᖃᖃᑎᖃᖅᐳᖅ ᓄᑕᕋᕐᒥᒃ ᖃᐃᖁᔭᐅᔪᒥᒃ ᖃᐅᔨᖁᓪᓗᒋᑦ ᓯᓚᑐᓂᕋᓛᓂᒃ ᐅᓂᒃᑳᒥ ᐃᔨᖅᓯᒪᔪᓂᒃ.',
+      ko: '각 에피소드에서는 퀘벡과 캐나다 프랑스어권의 이야기꾼이 전래동화나 창작 동화를 들려준 뒤, 올빼미 실베트와 초대 어린이가 다정한 대화를 나누며 이야기 속에 담긴 작은 지혜를 함께 발견합니다.',
+      uk: 'У кожному епізоді оповідач або оповідачка з Квебеку чи франкомовної Канади ділиться народною або авторською казкою, після чого сова Сільветта тепло розмовляє з дитиною-гостем, щоб відкрити маленькі мудрості, приховані в історії.',
     },
     primaryCta: {
       fr: 'Découvrir les 37 contes',
@@ -194,6 +216,8 @@ export const UI_COPY = {
       pt: 'Descobrir os 37 contos',
       ar: 'استكشاف الحكايات الـ 37',
       iu: 'ᑕᑯᔭᖅᑐᕆᑦ 37-ᓂᒃ ᐅᓂᒃᑳᓂᒃ',
+      ko: '37편의 이야기 모두 보기',
+      uk: 'Відкрити всі 37 казок',
     },
     secondaryCta: {
       fr: 'Écouter toute la série',
@@ -203,6 +227,8 @@ export const UI_COPY = {
       pt: 'Ouvir toda a série',
       ar: 'الاستماع إلى السلسلة كاملة',
       iu: 'ᓈᓚᒍᒃ ᑕᒪᕐᒥᒃ ᐅᓂᒃᑳᑦ',
+      ko: '전체 시리즈 듣기',
+      uk: 'Слухати всю серію',
     },
     featuredLabel: {
       fr: 'Aperçu de la collection',
@@ -212,6 +238,8 @@ export const UI_COPY = {
       pt: 'Prévia da coleção',
       ar: 'لمحة عن المجموعة',
       iu: 'ᑲᑎᖅᓱᖅᓯᒪᔪᑦ ᑕᑯᒃᓴᐅᓂᖏᑦ',
+      ko: '컬렉션 미리보기',
+      uk: 'Огляд колекції',
     },
     openTale: {
       fr: 'Ouvrir la fiche',
@@ -221,6 +249,8 @@ export const UI_COPY = {
       pt: 'Abrir o conto',
       ar: 'فتح البطاقة',
       iu: 'ᒪᑐᐃᕈᒃ ᐅᓂᒃᑳᖅ',
+      ko: '이야기 열기',
+      uk: 'Відкрити казку',
     },
   },
   collection: {
@@ -232,6 +262,8 @@ export const UI_COPY = {
       pt: 'Coleção completa · Todos os 37 contos da série',
       ar: 'المجموعة الكاملة · جميع حكايات السلسلة الـ 37',
       iu: 'ᑲᑎᖅᓱᖅᓯᒪᔪᓕᒫᑦ · 37 ᐅᓂᒃᑳᑦ',
+      ko: '전체 컬렉션 · 시리즈 37편의 이야기',
+      uk: 'Повна колекція · Усі 37 казок серії',
     },
     heading: {
       fr: 'La bibliothèque des Petites sagesses',
@@ -241,6 +273,8 @@ export const UI_COPY = {
       pt: 'A biblioteca de Petites sagesses',
       ar: 'مكتبة حِكَم صغيرة',
       iu: 'ᐅᖃᓕᒫᒐᖃᕐᕕᒃ ᓯᓚᑐᓂᕋᓛᓄᑦ',
+      ko: '작은 지혜 이야기 도서관',
+      uk: 'Бібліотека «Маленьких мудростей»',
     },
     intro: {
       fr: 'Sélectionnez une fiche illustrée pour lire le résumé du conte, découvrir les artistes qui lui donnent voix et accéder aux plateformes d’écoute.',
@@ -250,9 +284,11 @@ export const UI_COPY = {
       pt: 'Selecione uma ficha ilustrada para ler o resumo do conto, conhecer os artistas que lhe dão voz e acessar as plataformas de áudio.',
       ar: 'اختر بطاقة مصوّرة لقراءة ملخص الحكاية، والتعرّف إلى الفنانين الذين يمنحونها الحياة، والوصول إلى منصات الاستماع.',
       iu: 'ᓂᕈᐊᕆᑦ ᑎᑎᕋᐅᔭᖅᓯᒪᔪᒥᒃ ᒪᒃᐱᒐᕐᒥᒃ ᐅᖃᓕᒫᖁᓪᓗᑎᑦ ᐅᓂᒃᑳᑉ ᓇᐃᓈᖅᓯᒪᓂᖓᓂᒃ, ᖃᐅᔨᓗᑎᓪᓗ ᐅᓂᒃᑳᖅᑎᓂᒃ ᓈᓚᒡᓗᑎᓪᓗ.',
+      ko: '일러스트 카드를 선택해 이야기 줄거리를 읽고, 목소리를 불어넣은 예술가들을 만나며, 원하는 오디오 플랫폼에서 감상해 보세요.',
+      uk: 'Оберіть ілюстровану картку, щоб прочитати короткий зміст казки, познайомитися з митцями, які дарують їй голос, і послухати її на улюбленій платформі.',
     },
     filters: {
-      all: { fr: 'Tous les contes', en: 'All Tales', es: 'Todos los cuentos', de: 'Alle Märchen', pt: 'Todos os contos', ar: 'جميع الحكايات', iu: 'ᑕᒪᕐᒥᒃ ᐅᓂᒃᑳᑦ' },
+      all: { fr: 'Tous les contes', en: 'All Tales', es: 'Todos los cuentos', de: 'Alle Märchen', pt: 'Todos os contos', ar: 'جميع الحكايات', iu: 'ᑕᒪᕐᒥᒃ ᐅᓂᒃᑳᑦ', ko: '전체 이야기', uk: 'Усі казки' },
       traditional: {
         fr: 'Contes traditionnels',
         en: 'Traditional Tales',
@@ -261,6 +297,8 @@ export const UI_COPY = {
         pt: 'Contos tradicionais',
         ar: 'حكايات تراثية',
         iu: 'ᐅᓂᒃᑳᖅᑐᐊᑦ',
+        ko: '전래동화',
+        uk: 'Народні казки',
       },
       creation: {
         fr: 'Contes de création',
@@ -270,9 +308,11 @@ export const UI_COPY = {
         pt: 'Contos de criação',
         ar: 'حكايات مؤلفة',
         iu: 'ᓄᑖᑦ ᐅᓂᒃᑳᑦ',
+        ko: '창작 동화',
+        uk: 'Авторські казки',
       },
     },
-    byPrefix: { fr: 'Raconté par', en: 'Told by', es: 'Narrado por', de: 'Erzählt von', pt: 'Narrado por', ar: 'رواية', iu: 'ᐅᓂᒃᑳᖅᑎ:' },
+    byPrefix: { fr: 'Raconté par', en: 'Told by', es: 'Narrado por', de: 'Erzählt von', pt: 'Narrado por', ar: 'رواية', iu: 'ᐅᓂᒃᑳᖅᑎ:', ko: '구연', uk: 'Оповідає' },
     readMore: {
       fr: 'Lire la fiche et écouter',
       en: 'Read & Listen',
@@ -281,8 +321,10 @@ export const UI_COPY = {
       pt: 'Ler e ouvir',
       ar: 'اقرأ واستمع',
       iu: 'ᐅᖃᓕᒫᕆᑦ ᓈᓚᒡᓗᑎᓪᓗ',
+      ko: '이야기 읽기 및 듣기',
+      uk: 'Читати і слухати',
     },
-    minutesUnit: { fr: 'min', en: 'min', es: 'min', de: 'Min.', pt: 'min', ar: 'د', iu: 'ᒥᓂᑦ' },
+    minutesUnit: { fr: 'min', en: 'min', es: 'min', de: 'Min.', pt: 'min', ar: 'د', iu: 'ᒥᓂᑦ', ko: '분', uk: 'хв' },
   },
   categories: {
     traditional: {
@@ -293,6 +335,8 @@ export const UI_COPY = {
       pt: 'Conto tradicional',
       ar: 'حكاية تراثية',
       iu: 'ᐅᓂᒃᑳᖅᑐᐊᖅ',
+      ko: '전래동화',
+      uk: 'Народна казка',
     },
     creation: {
       fr: 'Conte de création',
@@ -302,6 +346,8 @@ export const UI_COPY = {
       pt: 'Conto de criação',
       ar: 'حكاية مؤلفة',
       iu: 'ᓄᑖᖅ ᐅᓂᒃᑳᖅ',
+      ko: '창작 동화',
+      uk: 'Авторська казка',
     },
   },
   missionSection: {
@@ -313,6 +359,8 @@ export const UI_COPY = {
       pt: 'Voz, transmissão e mediação cultural',
       ar: 'الصوت والتراث والوساطة الثقافية',
       iu: 'ᓂᐱ, ᐃᓕᖅᑯᓯᑐᖃᖅ ᐊᒻᒪ ᐅᓂᒃᑳᖅᑐᐊᓕᕆᓂᖅ',
+      ko: '목소리, 전승과 문화적 소통',
+      uk: 'Голос, передача традиції та культурна медіація',
     },
     heading: {
       fr: 'La voix comme lien entre les générations',
@@ -322,6 +370,8 @@ export const UI_COPY = {
       pt: 'A voz como ponte entre gerações',
       ar: 'الصوت جسرًا بين الأجيال',
       iu: 'ᓂᐱ ᐊᑕᔾᔪᑕᐅᓪᓗᓂ ᑭᖑᕚᕇᓄᑦ',
+      ko: '세대와 세대를 잇는 따뜻한 목소리',
+      uk: 'Голос як міст між поколіннями',
     },
     quote: {
       fr: '« Chaque conte renferme une petite sagesse qui éclaire le monde — il suffit parfois d’écouter ensemble, avec la curiosité d’un enfant et le regard attentif d’une chouette. »',
@@ -331,6 +381,8 @@ export const UI_COPY = {
       pt: '“Cada conto guarda uma pequena sabedoria que ilumina o mundo — às vezes basta escutar juntos, com a curiosidade de uma criança e o olhar atento de uma coruja.”',
       ar: '«تحمل كل حكاية حكمة صغيرة تنير العالم؛ وأحيانًا يكفي أن نصغي معًا بفضول طفل ونظرة بومة متأملة.»',
       iu: '“ᐊᑐᓂ ᐅᓂᒃᑳᖅ ᓯᓚᑐᓂᕋᓛᒥᒃ ᐃᓗᓕᖃᖅᐳᖅ ᓄᓇᕐᔪᐊᕐᒥᒃ ᖃᐅᒪᑎᑦᑎᔪᒥᒃ — ᓈᓚᖃᑎᒌᖕᓂᑐᐃᓐᓇᖅ ᓈᒻᒪᒃᐳᖅ, ᓄᑕᕋᐅᑉ ᖃᐅᔨᒍᒪᓂᖓᑎᑐᑦ ᐅᒃᐱᐅᓪᓗ ᐅᔾᔨᖅᓱᑦᑎᐊᕐᓂᖓᑎᑐᑦ.”',
+      ko: '“모든 이야기에는 세상을 환히 밝히는 작은 지혜가 담겨 있습니다. 때로는 아이의 호기심과 올빼미의 세심한 시선으로 함께 귀 기울이는 것만으로 충분하지요.”',
+      uk: '«У кожній казці прихована маленька мудрість, що осяває світ — інколи достатньо просто послухати разом із дитячою допитливістю та уважним поглядом сови.»',
     },
     quoteAttribution: {
       fr: 'L’esprit de Sylvette la chouette · Berceurs du temps & Festilou',
@@ -340,6 +392,8 @@ export const UI_COPY = {
       pt: 'O espírito de Sylvette a coruja · Berceurs du temps & Festilou',
       ar: 'روح سيلفيت البومة · بيرسور دو تان وفيستيلو',
       iu: 'ᓯᐅᕙᑦ ᐅᒃᐱᐅᑉ ᐃᓱᒪᖓ · Berceurs du temps & Festilou',
+      ko: '올빼미 실베트의 마음 · Berceurs du temps & Festilou',
+      uk: 'Дух сови Сільветти · Berceurs du temps і Festilou',
     },
     pillarsTitle: {
       fr: 'Trois repères de la série',
@@ -349,6 +403,8 @@ export const UI_COPY = {
       pt: 'Três pilares da série',
       ar: 'ثلاث ركائز للسلسلة',
       iu: 'ᐱᖓᓱᑦ ᑐᙵᕕᖏᑦ ᐅᓂᒃᑳᑦ',
+      ko: '시리즈를 이루는 세 가지 기둥',
+      uk: 'Три опори серії',
     },
     pillars: [
       {
@@ -361,6 +417,8 @@ export const UI_COPY = {
           pt: 'A oralidade viva do Quebec e da francofonia',
           ar: 'فن الحكي الشفهي الحي في كيبيك والفرنكوفونية',
           iu: 'ᐅᓂᒃᑳᖅᑐᐊᓕᕆᓂᖅ ᑯᐯᖕᒥᑦ ᑲᓇᑕᒥᓪᓗ',
+          ko: '퀘벡과 프랑스어권의 살아 있는 구전 예술',
+          uk: 'Живе усне оповідання Квебеку та франкомовного світу',
         },
         text: {
           fr: 'Des conteuses et conteurs chevronnés transmettent des récits venus du Québec, de Guna Yala, de Russie et d’ailleurs.',
@@ -370,6 +428,8 @@ export const UI_COPY = {
           pt: 'Contadoras e contadores experientes transmitem histórias vindas do Quebec, de Guna Yala, da Rússia e de outros horizontes.',
           ar: 'ينقل رواة وراويات متمرسون حكايات من كيبيك وغونا يالا وروسيا والمغرب وإفريقيا وأنحاء العالم.',
           iu: 'ᐅᓂᒃᑳᖅᑎᑦ ᐱᓕᕆᑦᑎᐊᖅᑐᑦ ᐅᓂᒃᑳᖅᐳᑦ ᐅᓂᒃᑳᓂᒃ ᑯᐯᖕᒥᑦ, ᒍᓇ ᔭᓚᒥᑦ, ᕋᓴᒥᑦ ᓄᓇᕐᔪᐊᓕᒫᒥᓪᓗ.',
+          ko: '노련한 이야기꾼들이 퀘벡과 구나 얄라, 유럽과 아프리카 등 세계 곳곳의 이야기를 생생히 전합니다.',
+          uk: 'Досвідчені оповідачі та оповідачки передають історії з Квебеку, Гуна-Яли, Європи, Африки та різних куточків світу.',
         },
       },
       {
@@ -382,6 +442,8 @@ export const UI_COPY = {
           pt: 'A conversa filosófica com Sylvette',
           ar: 'الحوار الفلسفي مع سيلفيت البومة',
           iu: 'ᓯᓚᑐᔪᒥᒃ ᐅᖃᖃᑎᒌᖕᓂᖅ ᓯᐅᕙᑦ ᐅᒃᐱᖕᒥᒃ',
+          ko: '올빼미 실베트와의 철학 대화',
+          uk: 'Філософська бесіда із совою Сільветтою',
         },
         text: {
           fr: 'Après le récit, Sylvi Belleau prête sa voix à Sylvette la chouette pour échanger librement avec un enfant invité.',
@@ -391,6 +453,8 @@ export const UI_COPY = {
           pt: 'Depois de cada relato, Sylvi Belleau empresta sua voz a Sylvette a coruja para conversar livremente com uma criança convidada.',
           ar: 'بعد كل حكاية، تمنح سيلفي بيلو صوتها لسيلفيت البومة في حوار حر ومرح مع طفل ضيف.',
           iu: 'ᐅᓂᒃᑳᑉ ᑭᖑᓂᐊᒍᑦ, ᓯᐅᕕ ᐱᓗ ᓂᐱᖃᖅᑎᑦᑎᕗᖅ ᓯᐅᕙᑦ ᐅᒃᐱᖕᒥᒃ ᐅᖃᖃᑎᖃᖅᖢᓂ ᓄᑕᕋᕐᒥᒃ ᖃᐃᖁᔭᐅᔪᒥᒃ.',
+          ko: '이야기가 끝나면 실비 벨로가 올빼미 실베트의 목소리로 초대 어린이와 자유롭고 즐거운 대화를 나눕니다.',
+          uk: 'Після кожної історії Сільві Белло дарує свій голос сові Сільветті для відкритої й життєрадісної розмови з дитиною-гостем.',
         },
       },
       {
@@ -403,6 +467,8 @@ export const UI_COPY = {
           pt: 'Escuta gratuita em família ou na sala de aula',
           ar: 'استماع مجاني في العائلة أو في الفصل الدراسي',
           iu: 'ᐊᑭᖃᙱᑦᑐᒥᒃ ᓈᓚᖕᓂᖅ ᐊᖏᕐᕋᒥ ᐃᓕᓐᓂᐊᕐᕕᖕᒥᓘᓐᓃᑦ',
+          ko: '가정과 교실에서 자유롭게 듣는 무료 감상',
+          uk: 'Вільне слухання вдома або у класі',
         },
         text: {
           fr: 'Accessible gratuitement sur les grandes plateformes de baladodiffusion pour accompagner les moments calmes et les discussions.',
@@ -412,6 +478,8 @@ export const UI_COPY = {
           pt: 'Disponível gratuitamente nas principais plataformas de podcast para acompanhar momentos tranquilos e boas conversas.',
           ar: 'متاح مجانًا على أبرز منصات البودكاست لمرافقة اللحظات الهادئة والحوارات الشيقة.',
           iu: 'ᐊᑭᖃᙱᑦᑐᒥᒃ ᓈᓚᒃᑕᐅᔪᓐᓇᖅᐳᖅ ᓂᐱᓕᐅᖅᓯᒪᔪᓄᑦ ᖃᕋᓴᐅᔭᒃᑯᑦ ᓴᐃᓕᓇᖅᑐᓄᑦ ᐅᖃᖃᑎᒌᖕᓂᕐᓄᓪᓗ.',
+          ko: '주요 팟캐스트 플랫폼에서 무료로 감상할 수 있어 고요한 휴식 시간과 뜻깊은 대화에 함께합니다.',
+          uk: 'Безкоштовно доступно на провідних подкаст-платформах для затишних хвилин і змістовних бесід.',
         },
       },
     ],
@@ -423,6 +491,8 @@ export const UI_COPY = {
       pt: 'Equipe criativa da série',
       ar: 'فريق إبداع السلسلة',
       iu: 'ᐅᓂᒃᑳᓕᐅᖅᑎᑦ ᐱᓕᕆᖃᑎᒌᑦ',
+      ko: '시리즈 제작진',
+      uk: 'Творча команда серії',
     },
     teamRows: [
       {
@@ -434,6 +504,8 @@ export const UI_COPY = {
           pt: 'Ideia original, conceito e direção',
           ar: 'الفكرة الأصلية والتصور والإخراج',
           iu: 'ᐃᓱᒪᒋᔭᖅ, ᐋᖅᑭᒃᓱᐃᓂᖅ ᐊᒻᒪ ᐊᐅᓚᑦᑎᓂᖅ',
+          ko: '원안, 기획 및 연출',
+          uk: 'Оригінальна ідея, концепція та режисура',
         },
         value: 'Sylvi Belleau, Ilya Krouglikov',
       },
@@ -446,6 +518,8 @@ export const UI_COPY = {
           pt: 'Apresentação (Sylvette a coruja)',
           ar: 'التقديم (سيلفيت البومة)',
           iu: 'ᐅᖃᖅᑎ (ᓯᐅᕙᑦ ᐅᒃᐱᒃ)',
+          ko: '진행 (올빼미 실베트)',
+          uk: 'Ведуча (сова Сільветта)',
         },
         value: 'Sylvi Belleau',
       },
@@ -458,6 +532,8 @@ export const UI_COPY = {
           pt: 'Desenho sonoro e música',
           ar: 'التصميم الصوتي والموسيقى',
           iu: 'ᓂᐱᓕᐅᕐᓂᖅ ᐊᒻᒪ ᓂᔾᔭᐅᓯᔭᕐᓂᖅ',
+          ko: '음향 디자인 및 음악',
+          uk: 'Звуковий дизайн і музика',
         },
         value: 'Nathan Giroux (Pur Pasteur), Olivier Girouard',
       },
@@ -470,6 +546,8 @@ export const UI_COPY = {
           pt: 'Ilustrações originais da série',
           ar: 'الرسوم الأصلية للسلسلة',
           iu: 'ᑎᑎᕋᐅᔭᒐᑦ ᓯᕗᓪᓖᑦ',
+          ko: '시리즈 원작 일러스트',
+          uk: 'Оригінальні ілюстрації серії',
         },
         value: 'Sylvain Rivard',
       },
@@ -482,6 +560,8 @@ export const UI_COPY = {
           pt: 'Coprodução',
           ar: 'الإنتاج المشترك',
           iu: 'ᓴᓇᖃᑎᒌᖕᓂᖅ',
+          ko: '공동 제작',
+          uk: 'Спільне виробництво',
         },
         value: 'Berceurs du temps & Festilou',
       },
@@ -494,6 +574,8 @@ export const UI_COPY = {
           pt: 'Criação do site multilíngue',
           ar: 'إنشاء الموقع الإلكتروني متعدد اللغات',
           iu: 'ᖃᕋᓴᐅᔭᒃᑯᑦ ᐊᒥᓱᓂᒃ ᐅᖃᐅᓯᓕᖕᒥᒃ ᓴᓇᓂᖅ',
+          ko: '다국어 웹사이트 제작',
+          uk: 'Створення багатомовного вебсайту',
         },
         value: 'François Belleau',
         note: {
@@ -504,6 +586,8 @@ export const UI_COPY = {
           pt: 'assistido por Gemini',
           ar: 'بمساعدة Gemini',
           iu: 'ᐃᑲᔪᖅᑕᐅᓪᓗᓂ Gemini-ᒧᑦ',
+          ko: 'Gemini의 지원으로',
+          uk: 'за підтримки Gemini',
         },
       },
     ],
@@ -517,6 +601,8 @@ export const UI_COPY = {
       pt: 'Voltar aos contos',
       ar: 'العودة إلى الحكايات',
       iu: 'ᐅᑎᕆᑦ ᐅᓂᒃᑳᓄᑦ',
+      ko: '이야기 목록으로 돌아가기',
+      uk: 'Назад до всіх казок',
     },
     taleCounter: {
       fr: 'Conte',
@@ -526,6 +612,8 @@ export const UI_COPY = {
       pt: 'Conto',
       ar: 'حكاية',
       iu: 'ᐅᓂᒃᑳᖅ',
+      ko: '이야기',
+      uk: 'Казка',
     },
     ofLabel: {
       fr: 'sur',
@@ -535,6 +623,8 @@ export const UI_COPY = {
       pt: 'de',
       ar: 'من',
       iu: '/',
+      ko: '/',
+      uk: 'з',
     },
     agesLabel: {
       fr: '4 à 8 ans',
@@ -544,6 +634,8 @@ export const UI_COPY = {
       pt: '4 a 8 anos',
       ar: 'من 4 إلى 8 سنوات',
       iu: '4–8 ᐅᑭᐅᓕᖕᓄᑦ',
+      ko: '만 4~8세',
+      uk: '4–8 років',
     },
     summaryHeading: {
       fr: 'Résumé du conte',
@@ -553,6 +645,8 @@ export const UI_COPY = {
       pt: 'Resumo do conto',
       ar: 'ملخص الحكاية',
       iu: 'ᐅᓂᒃᑳᑉ ᓇᐃᓈᖅᓯᒪᓂᖓ',
+      ko: '이야기 줄거리',
+      uk: 'Короткий зміст казки',
     },
     wisdomHeading: {
       fr: 'La petite sagesse de Sylvette',
@@ -562,6 +656,8 @@ export const UI_COPY = {
       pt: 'A pequena sabedoria de Sylvette',
       ar: 'حكمة سيلفيت الصغيرة',
       iu: 'ᓯᐅᕙᑦ ᓯᓚᑐᓂᕋᓛᖓ',
+      ko: '올빼미 실베트의 작은 지혜',
+      uk: 'Маленька мудрість Сільветти',
     },
     authorsHeading: {
       fr: 'Auteurs et crédits',
@@ -571,6 +667,8 @@ export const UI_COPY = {
       pt: 'Autores e créditos',
       ar: 'المؤلفون وفريق العمل',
       iu: 'ᑎᑎᕋᖅᑏᑦ ᐊᒻᒪ ᐱᓕᕆᖃᑎᒌᑦ',
+      ko: '창작자 및 제작진',
+      uk: 'Автори та учасники',
     },
     listenHeading: {
       fr: 'Écouter le conte',
@@ -580,6 +678,8 @@ export const UI_COPY = {
       pt: 'Ouvir este conto',
       ar: 'الاستماع إلى الحكاية',
       iu: 'ᓈᓚᒍᒃ ᑖᓐᓇ ᐅᓂᒃᑳᖅ',
+      ko: '이 이야기 듣기',
+      uk: 'Слухати цю казку',
     },
     listenSubtext: {
       fr: 'Retrouvez cet épisode de la série Petites sagesses sur le site officiel de Berceurs du temps et sur vos plateformes de balado préférées.',
@@ -589,15 +689,17 @@ export const UI_COPY = {
       pt: 'Ouça este episódio da série Petites sagesses no site oficial de Berceurs du temps e nas suas plataformas de podcast preferidas.',
       ar: 'استمع إلى هذه الحلقة من سلسلة «حِكَم صغيرة» على الموقع الرسمي لـ Berceurs du temps وعلى منصات البودكاست المفضلة لديك.',
       iu: 'ᓈᓚᒍᒃ ᑖᓐᓇ ᐅᓂᒃᑳᖅ ᓯᓚᑐᓂᕋᓛᓂᑦ Berceurs du temps ᖃᕋᓴᐅᔭᒃᑯᑦ ᐊᓯᖏᓐᓂᒡᓗ ᓈᓚᒐᒃᓴᓂ.',
+      ko: 'Berceurs du temps 공식 웹사이트와 즐겨 이용하시는 팟캐스트 플랫폼에서 이 에피소드를 감상하실 수 있습니다.',
+      uk: 'Слухайте цей епізод серії Petites sagesses на офіційному сайті Berceurs du temps та на ваших улюблених подкаст-платформах.',
     },
     creditLabels: {
-      storyteller: { fr: 'Interprétation / Conte', en: 'Storyteller', es: 'Narración', de: 'Erzählung', pt: 'Narração / Conto', ar: 'الراوي / الأداء', iu: 'ᐅᓂᒃᑳᖅᑎ' },
-      source: { fr: 'Origine / Auteur', en: 'Origin / Author', es: 'Origen / Autoría', de: 'Herkunft / Autor:in', pt: 'Origem / Autoria', ar: 'الأصل / المؤلف', iu: 'ᐱᒋᐊᕐᕕᖓ / ᑎᑎᕋᖅᑎ' },
-      host: { fr: 'Animation (Sylvette)', en: 'Host (Sylvette)', es: 'Conducción (Sylvette)', de: 'Moderation (Sylvette)', pt: 'Apresentação (Sylvette)', ar: 'التقديم (سيلفيت)', iu: 'ᐅᖃᖅᑎ (ᓯᐅᕙᑦ)' },
-      childGuest: { fr: 'Enfant invité·e', en: 'Guest Child', es: 'Niño/a invitado/a', de: 'Gastkind', pt: 'Criança convidada', ar: 'الطفل الضيف', iu: 'ᓄᑕᕋᖅ ᖃᐃᖁᔭᐅᔪᖅ' },
-      direction: { fr: 'Concept et réalisation', en: 'Concept & Direction', es: 'Concepto y dirección', de: 'Konzept & Regie', pt: 'Conceito e direção', ar: 'التصور والإخراج', iu: 'ᐋᖅᑭᒃᓱᐃᓂᖅ ᐊᐅᓚᑦᑎᓂᕐᓗ' },
-      sound: { fr: 'Conception sonore et musique', en: 'Sound Design & Music', es: 'Diseño sonoro y música', de: 'Klanggestaltung & Musik', pt: 'Desenho sonoro e música', ar: 'التصميم الصوتي والموسيقى', iu: 'ᓂᐱᓕᐅᕐᓂᖅ ᓂᔾᔭᐅᓯᔭᕐᓂᕐᓗ' },
-      production: { fr: 'Production', en: 'Production', es: 'Producción', de: 'Produktion', pt: 'Produção', ar: 'الإنتاج', iu: 'ᓴᓇᔨᑦ' },
+      storyteller: { fr: 'Interprétation / Conte', en: 'Storyteller', es: 'Narración', de: 'Erzählung', pt: 'Narração / Conto', ar: 'الراوي / الأداء', iu: 'ᐅᓂᒃᑳᖅᑎ', ko: '구연 / 이야기꾼', uk: 'Оповідач / Виконання' },
+      source: { fr: 'Origine / Auteur', en: 'Origin / Author', es: 'Origen / Autoría', de: 'Herkunft / Autor:in', pt: 'Origem / Autoria', ar: 'الأصل / المؤلف', iu: 'ᐱᒋᐊᕐᕕᖓ / ᑎᑎᕋᖅᑎ', ko: '출처 / 원작자', uk: 'Походження / Автор' },
+      host: { fr: 'Animation (Sylvette)', en: 'Host (Sylvette)', es: 'Conducción (Sylvette)', de: 'Moderation (Sylvette)', pt: 'Apresentação (Sylvette)', ar: 'التقديم (سيلفيت)', iu: 'ᐅᖃᖅᑎ (ᓯᐅᕙᑦ)', ko: '진행 (실베트)', uk: 'Ведуча (Сільветта)' },
+      childGuest: { fr: 'Enfant invité·e', en: 'Guest Child', es: 'Niño/a invitado/a', de: 'Gastkind', pt: 'Criança convidada', ar: 'الطفل الضيف', iu: 'ᓄᑕᕋᖅ ᖃᐃᖁᔭᐅᔪᖅ', ko: '초대 어린이', uk: 'Дитина-гість' },
+      direction: { fr: 'Concept et réalisation', en: 'Concept & Direction', es: 'Concepto y dirección', de: 'Konzept & Regie', pt: 'Conceito e direção', ar: 'التصور والإخراج', iu: 'ᐋᖅᑭᒃᓱᐃᓂᖅ ᐊᐅᓚᑦᑎᓂᕐᓗ', ko: '기획 및 연출', uk: 'Концепція та режисура' },
+      sound: { fr: 'Conception sonore et musique', en: 'Sound Design & Music', es: 'Diseño sonoro y música', de: 'Klanggestaltung & Musik', pt: 'Desenho sonoro e música', ar: 'التصميم الصوتي والموسيقى', iu: 'ᓂᐱᓕᐅᕐᓂᖅ ᓂᔾᔭᐅᓯᔭᕐᓂᕐᓗ', ko: '음향 디자인 및 음악', uk: 'Звуковий дизайн і музика' },
+      production: { fr: 'Production', en: 'Production', es: 'Producción', de: 'Produktion', pt: 'Produção', ar: 'الإنتاج', iu: 'ᓴᓇᔨᑦ', ko: '제작', uk: 'Виробництво' },
     },
     previousTale: {
       fr: 'Conte précédent',
@@ -607,6 +709,8 @@ export const UI_COPY = {
       pt: 'Conto anterior',
       ar: 'الحكاية السابقة',
       iu: 'ᐅᓂᒃᑳᖅ ᓯᕗᓂᐊᓂ',
+      ko: '이전 이야기',
+      uk: 'Попередня казка',
     },
     nextTale: {
       fr: 'Conte suivant',
@@ -616,6 +720,8 @@ export const UI_COPY = {
       pt: 'Próximo conto',
       ar: 'الحكاية التالية',
       iu: 'ᐅᓂᒃᑳᖅ ᑐᒡᓕᐊ',
+      ko: '다음 이야기',
+      uk: 'Наступна казка',
     },
   },
   footer: {
@@ -627,6 +733,8 @@ export const UI_COPY = {
       pt: 'Uma coprodução de Berceurs du temps e do festival de contos para a juventude Festilou.',
       ar: 'إنتاج مشترك بين Berceurs du temps ومهرجان فيستيلو لحكايات الأطفال.',
       iu: 'ᓴᓇᖃᑎᒌᖕᓂᖅ Berceurs du temps ᐊᒻᒪ Festilou ᓄᑕᖅᑲᓄᑦ ᐅᓂᒃᑳᖅᑐᐊᓕᕆᓂᕐᒧᑦ.',
+      ko: 'Berceurs du temps과 청소년 이야기 축제 Festilou의 공동 제작 시리즈입니다.',
+      uk: 'Спільне виробництво Berceurs du temps та дитячого фестивалю оповідання Festilou.',
     },
     officialPage: {
       fr: 'Page officielle Petites sagesses',
@@ -636,6 +744,8 @@ export const UI_COPY = {
       pt: 'Página oficial Petites sagesses',
       ar: 'الصفحة الرسمية لسلسلة حِكَم صغيرة',
       iu: 'ᓯᓚᑐᓂᕋᓛᑦ ᖃᕋᓴᐅᔭᒃᑯᑦ ᒪᒃᐱᒐᖓ',
+      ko: 'Petites sagesses 공식 페이지',
+      uk: 'Офіційна сторінка Petites sagesses',
     },
     allPlatforms: {
       fr: 'Toutes les plateformes d’écoute',
@@ -645,6 +755,8 @@ export const UI_COPY = {
       pt: 'Todas as plataformas de áudio',
       ar: 'جميع منصات الاستماع',
       iu: 'ᑕᒪᕐᒥᒃ ᓈᓚᒐᒃᓴᐃᑦ ᐃᓂᖏᑦ',
+      ko: '모든 오디오 플랫폼 보기',
+      uk: 'Усі платформи для слухання',
     },
     prototypeNote: {
       fr: 'Collection complète présentant les 37 contes de la série Petites sagesses.',
@@ -654,6 +766,8 @@ export const UI_COPY = {
       pt: 'Coleção completa apresentando todos os 37 contos da série Petites sagesses.',
       ar: 'المجموعة الكاملة التي تضم جميع حكايات سلسلة «حِكَم صغيرة» الـ 37.',
       iu: 'ᑲᑎᖅᓱᖅᓯᒪᔪᓕᒫᑦ 37-ᓂᒃ ᐅᓂᒃᑳᓂᒃ ᓯᓚᑐᓂᕋᓛᓂᑦ.',
+      ko: 'Petites sagesses 시리즈의 37편 이야기를 모두 모은 완전체 아카이브입니다.',
+      uk: 'Повна антологія, що представляє всі 37 казок серії Petites sagesses.',
     },
   },
 };
@@ -674,6 +788,8 @@ function buildListenLinks(frenchTitle: string): ListenLink[] {
         pt: 'Portal oficial da série',
         ar: 'البوابة الرسمية للسلسلة',
         iu: 'ᐅᓂᒃᑳᑦ ᖃᕋᓴᐅᔭᒃᑯᑦ ᐃᓂᖓ',
+        ko: '시리즈 공식 포털',
+        uk: 'Офіційний портал серії',
       },
     },
     {
@@ -688,6 +804,8 @@ function buildListenLinks(frenchTitle: string): ListenLink[] {
         pt: 'Diretório oficial de todos os links',
         ar: 'الدليل الرسمي لجميع الروابط',
         iu: 'ᑕᒪᕐᒥᒃ ᐊᑕᔾᔪᑏᑦ ᑎᑎᕋᖅᓯᒪᓂᖏᑦ',
+        ko: '전체 링크 공식 디렉터리',
+        uk: 'Офіційний каталог усіх посилань',
       },
     },
     {
@@ -702,6 +820,8 @@ function buildListenLinks(frenchTitle: string): ListenLink[] {
         pt: 'Escuta direta na web',
         ar: 'استماع مباشر عبر الويب',
         iu: 'ᖃᕋᓴᐅᔭᒃᑯᑦ ᓈᓚᖕᓂᖅ',
+        ko: '웹에서 바로 듣기',
+        uk: 'Пряме прослуховування у вебі',
       },
     },
     {
@@ -716,6 +836,8 @@ function buildListenLinks(frenchTitle: string): ListenLink[] {
         pt: 'Plataforma de áudio da Radio-Canada',
         ar: 'منصة راديو كندا الصوتية',
         iu: 'Radio-Canada ᓂᐱᓕᐅᖅᓯᒪᔪᑦ ᐃᓂᖓ',
+        ko: 'Radio-Canada 오디오 플랫폼',
+        uk: 'Аудіоплатформа Radio-Canada',
       },
     },
     {
@@ -730,6 +852,8 @@ function buildListenLinks(frenchTitle: string): ListenLink[] {
         pt: 'Ouvir no Spotify',
         ar: 'استمع عبر Spotify',
         iu: 'ᓈᓚᒍᒃ Spotify-ᑯᑦ',
+        ko: 'Spotify에서 듣기',
+        uk: 'Слухати на Spotify',
       },
     },
     {
@@ -744,6 +868,8 @@ function buildListenLinks(frenchTitle: string): ListenLink[] {
         pt: 'Ouvir no Apple Podcasts',
         ar: 'استمع عبر Apple Podcasts',
         iu: 'ᓈᓚᒍᒃ Apple Podcasts-ᑯᑦ',
+        ko: 'Apple Podcasts에서 듣기',
+        uk: 'Слухати в Apple Podcasts',
       },
     },
     {
@@ -758,6 +884,8 @@ function buildListenLinks(frenchTitle: string): ListenLink[] {
         pt: 'Versão em áudio no YouTube',
         ar: 'النسخة الصوتية على YouTube',
         iu: 'ᓈᓚᒍᒃ YouTube-ᑯᑦ',
+        ko: 'YouTube에서 오디오 듣기',
+        uk: 'Аудіоверсія на YouTube',
       },
     },
   ];
@@ -1281,30 +1409,52 @@ function hydrateCoreTales(seeds: CoreTaleSeed[]): Tale[] {
     const ar = TALES_AR[seed.id];
     const pt = TALES_PT[seed.id];
     const iu = TALES_IU[seed.id];
+    const ko = TALES_KO[seed.id];
+    const uk = TALES_UK[seed.id];
     return {
       ...seed,
-      title: { ...seed.title, ar: ar.title, pt: pt.title, iu: iu.title },
-      origin: { ...seed.origin, ar: ar.origin, pt: pt.origin, iu: iu.origin },
-      teaser: { ...seed.teaser, ar: ar.teaser, pt: pt.teaser, iu: iu.teaser },
+      title: { ...seed.title, ar: ar.title, pt: pt.title, iu: iu.title, ko: ko.title, uk: uk.title },
+      origin: { ...seed.origin, ar: ar.origin, pt: pt.origin, iu: iu.origin, ko: ko.origin, uk: uk.origin },
+      teaser: { ...seed.teaser, ar: ar.teaser, pt: pt.teaser, iu: iu.teaser, ko: ko.teaser, uk: uk.teaser },
       summaryParagraphs: {
         ...seed.summaryParagraphs,
         ar: ar.summaryParagraphs,
         pt: pt.summaryParagraphs,
         iu: iu.summaryParagraphs,
+        ko: ko.summaryParagraphs,
+        uk: uk.summaryParagraphs,
       },
-      wisdomTheme: { ...seed.wisdomTheme, ar: ar.wisdomTheme, pt: pt.wisdomTheme, iu: iu.wisdomTheme },
+      wisdomTheme: {
+        ...seed.wisdomTheme,
+        ar: ar.wisdomTheme,
+        pt: pt.wisdomTheme,
+        iu: iu.wisdomTheme,
+        ko: ko.wisdomTheme,
+        uk: uk.wisdomTheme,
+      },
       wisdomQuestion: {
         ...seed.wisdomQuestion,
         ar: ar.wisdomQuestion,
         pt: pt.wisdomQuestion,
         iu: iu.wisdomQuestion,
+        ko: ko.wisdomQuestion,
+        uk: uk.wisdomQuestion,
       },
-      imageAlt: { ...seed.imageAlt, ar: ar.imageAlt, pt: pt.imageAlt, iu: iu.imageAlt },
+      imageAlt: {
+        ...seed.imageAlt,
+        ar: ar.imageAlt,
+        pt: pt.imageAlt,
+        iu: iu.imageAlt,
+        ko: ko.imageAlt,
+        uk: uk.imageAlt,
+      },
       plateCaption: {
         ...seed.plateCaption,
         ar: ar.plateCaption,
         pt: pt.plateCaption,
         iu: iu.plateCaption,
+        ko: ko.plateCaption,
+        uk: uk.plateCaption,
       },
       authors: {
         ...seed.authors,
@@ -1313,6 +1463,8 @@ function hydrateCoreTales(seeds: CoreTaleSeed[]): Tale[] {
           ar: ar.sourceOrAdaptation,
           pt: pt.sourceOrAdaptation,
           iu: iu.sourceOrAdaptation,
+          ko: ko.sourceOrAdaptation,
+          uk: uk.sourceOrAdaptation,
         },
       },
     };

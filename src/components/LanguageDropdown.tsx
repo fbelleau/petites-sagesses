@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Check, ChevronDown, Globe } from 'lucide-react';
 import { LANGUAGE_LABELS, Language, UI_COPY } from '../data/tales';
 
-const LANGUAGES: Language[] = ['fr', 'en', 'es', 'de', 'pt', 'ar', 'iu'];
+const LANGUAGES: Language[] = ['fr', 'en', 'es', 'de', 'pt', 'ar', 'iu', 'ko', 'uk'];
 
 interface LanguageDropdownProps {
   lang: Language;

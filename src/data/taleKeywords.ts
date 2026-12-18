@@ -1,8 +1,10 @@
 import type { Language, LocalizedText } from './tales';
 import { TALE_KEYWORDS_IU } from './translationsIuExtras';
+import { TALE_KEYWORDS_KO } from './translationsKoExtras';
+import { TALE_KEYWORDS_UK } from './translationsUkExtras';
 
 export type TaleKeywordPair = Record<Language, [string, string]>;
-type BaseTaleKeywordPair = Omit<TaleKeywordPair, 'iu'>;
+type BaseTaleKeywordPair = Omit<TaleKeywordPair, 'iu' | 'ko' | 'uk'>;
 
 export const SEARCH_UI: {
   placeholder: LocalizedText;
@@ -23,6 +25,8 @@ export const SEARCH_UI: {
     pt: 'Pesquisar por título, contador ou palavra-chave…',
     ar: 'ابحث بالعنوان أو الراوي أو الكلمة المفتاحية…',
     iu: 'ᕿᓂᕆᑦ ᐊᑎᖓᒍᑦ, ᐅᓂᒃᑳᖅᑎᑯᑦ ᐅᕝᕙᓘᓐᓃᑦ ᐅᖃᐅᓯᒃᑯᑦ…',
+    ko: '제목, 이야기꾼 또는 주제어로 검색…',
+    uk: 'Пошук за назвою, оповідачем або ключовим словом…',
   },
   clearLabel: {
     fr: 'Effacer la recherche',
@@ -32,6 +36,8 @@ export const SEARCH_UI: {
     pt: 'Limpar pesquisa',
     ar: 'مسح البحث',
     iu: 'ᐲᔭᕈᒃ ᕿᓂᕐᓂᖅ',
+    ko: '검색어 지우기',
+    uk: 'Очистити пошук',
   },
   resultsCount: {
     singular: {
@@ -42,6 +48,8 @@ export const SEARCH_UI: {
       pt: 'conto encontrado',
       ar: 'حكاية واحدة',
       iu: 'ᐅᓂᒃᑳᖅ ᓇᓂᔭᐅᔪᖅ',
+      ko: '편의 이야기 검색됨',
+      uk: 'казку знайдено',
     },
     plural: {
       fr: 'contes trouvés',
@@ -51,6 +59,8 @@ export const SEARCH_UI: {
       pt: 'contos encontrados',
       ar: 'حكايات',
       iu: 'ᐅᓂᒃᑳᑦ ᓇᓂᔭᐅᔪᑦ',
+      ko: '편의 이야기 검색됨',
+      uk: 'казок знайдено',
     },
   },
   emptyHeading: {
@@ -61,6 +71,8 @@ export const SEARCH_UI: {
     pt: 'Nenhum conto corresponde à sua pesquisa',
     ar: 'لا توجد حكايات مطابقة لبحثك',
     iu: 'ᐅᓂᒃᑳᒥᒃ ᓇᓂᓯᙱᓚᖅ ᕿᓂᖅᑕᕐᓄᑦ',
+    ko: '검색어와 일치하는 이야기가 없습니다',
+    uk: 'За вашим запитом казок не знайдено',
   },
   emptySubtext: {
     fr: 'Essayez un autre mot-clé, un nom de conteur ou réinitialisez les filtres.',
@@ -70,6 +82,8 @@ export const SEARCH_UI: {
     pt: 'Tente outra palavra-chave, outro contador ou reponha os filtros.',
     ar: 'جرّب كلمة مفتاحية أخرى أو اسم راوٍ آخر أو أعد ضبط المرشّحات.',
     iu: 'ᐆᒃᑐᕆᑦ ᐊᓯᐊᓂᒃ ᐅᖃᐅᓯᕐᒥᒃ, ᐅᓂᒃᑳᖅᑎᐅᑉ ᐊᑎᖓᓂᒃ ᐅᕝᕙᓘᓐᓃᑦ ᐅᑎᖅᑎᓪᓗᒋᑦ ᓂᕈᐊᖅᓯᒪᔪᑦ.',
+    ko: '다른 주제어나 이야기꾼 이름을 입력하거나 필터를 초기화해 보세요.',
+    uk: 'Спробуйте інше ключове слово, ім’я оповідача або скиньте фільтри.',
   },
   resetBtn: {
     fr: 'Afficher tous les contes',
@@ -79,6 +93,8 @@ export const SEARCH_UI: {
     pt: 'Mostrar todos os contos',
     ar: 'عرض جميع الحكايات',
     iu: 'ᑕᑯᑎᓪᓗᒋᑦ ᑕᒪᕐᒥᒃ ᐅᓂᒃᑳᑦ',
+    ko: '모든 이야기 보기',
+    uk: 'Показати всі казки',
   },
 };
 
@@ -97,6 +113,8 @@ export const WORD_CLOUD_UI: {
     pt: 'Constelação de pequenas sabedorias',
     ar: 'كوكبة الحِكَم الصغيرة',
     iu: 'ᓯᓚᑐᓂᕋᓛᑦ ᐅᖃᐅᓯᖏᑦ',
+    ko: '작은 지혜의 별자리',
+    uk: 'Сузір’я маленьких мудростей',
   },
   heading: {
     fr: 'Explorez les contes par thème',
@@ -106,6 +124,8 @@ export const WORD_CLOUD_UI: {
     pt: 'Explore os contos por tema',
     ar: 'استكشف الحكايات حسب الموضوع',
     iu: 'ᕿᓂᕆᑦ ᐅᓂᒃᑳᓂᒃ ᐅᖃᐅᓯᒃᑯᑦ',
+    ko: '주제어로 이야기 탐색하기',
+    uk: 'Досліджуйте казки за темами',
   },
   intro: {
     fr: 'Cliquez sur un mot du nuage pour filtrer les contes correspondants dans la bibliothèque.',
@@ -115,6 +135,8 @@ export const WORD_CLOUD_UI: {
     pt: 'Clique numa palavra da nuvem para selecionar os contos correspondentes na biblioteca.',
     ar: 'انقر على أي كلمة في السحابة لتحديد الحكايات المطابقة في القائمة أدناه.',
     iu: 'ᓇᕿᓪᓗᒍ ᓇᓕᐊᒃ ᐅᖃᐅᓯᖅ ᓂᕈᐊᖁᓪᓗᑎᑦ ᐅᓂᒃᑳᓂᒃ ᐊᑖᓂ ᑎᑎᕋᖅᓯᒪᔪᓂ.',
+    ko: '단어 구름에서 원하는 주제어를 클릭하면 아래 목록에서 해당하는 이야기만 골라 볼 수 있습니다.',
+    uk: 'Натисніть будь-яке слово у хмарі, щоб відібрати відповідні казки у бібліотеці нижче.',
   },
   activeFilterLabel: {
     fr: 'Thème sélectionné',
@@ -124,6 +146,8 @@ export const WORD_CLOUD_UI: {
     pt: 'Tema selecionado',
     ar: 'الموضوع المحدد',
     iu: 'ᐅᖃᐅᓯᖅ ᓂᕈᐊᖅᓯᒪᔪᖅ',
+    ko: '선택된 주제어',
+    uk: 'Обрана тема',
   },
   clearFilterBtn: {
     fr: 'Effacer le thème',
@@ -133,6 +157,8 @@ export const WORD_CLOUD_UI: {
     pt: 'Limpar tema',
     ar: 'إزالة الموضوع',
     iu: 'ᐲᔭᕈᒃ ᐅᖃᐅᓯᖅ',
+    ko: '주제어 지우기',
+    uk: 'Скинути тему',
   },
 };
 
@@ -441,6 +467,8 @@ export const TALE_KEYWORDS: Record<string, TaleKeywordPair> = Object.fromEntries
     {
       ...pair,
       iu: TALE_KEYWORDS_IU[id],
+      ko: TALE_KEYWORDS_KO[id],
+      uk: TALE_KEYWORDS_UK[id],
     },
   ]),
 );
@@ -453,6 +481,7 @@ export function normalizeSearchText(value: string): string {
   return value
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .normalize('NFC')
     .toLowerCase()
     .trim();
 }
