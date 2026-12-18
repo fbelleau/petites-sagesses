@@ -1,0 +1,6 @@
+{
+  "name": "Petites sagesses — Berceurs du temps",
+  "description": "Collection de contes sonores et de petites sagesses pour les enfants de 4 à 8 ans, présentée par Berceurs du temps et Festilou en français, anglais et espagnol.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
