@@ -12,6 +12,11 @@ import {
   type IllustratedStoryAr,
 } from './translationsArStoriesPart1';
 import { ILLUSTRATED_STORIES_AR_PART_2 } from './translationsArStoriesPart2';
+import {
+  ILLUSTRATED_STORIES_PT_PART_1,
+  type IllustratedStoryPt,
+} from './translationsPtStoriesPart1';
+import { ILLUSTRATED_STORIES_PT_PART_2 } from './translationsPtStoriesPart2';
 
 export type CustomPlateId =
   | 'mamie-sylvette'
@@ -59,6 +64,7 @@ export interface IllustratedPage {
     es: string[];
     de: string[];
     ar: string[];
+    pt: string[];
   };
   highlightQuote?: LocalizedText;
   image?: string;
@@ -79,6 +85,7 @@ export const STORYBOOK_UI = {
     en: 'Read the Illustrated Tale',
     es: 'Leer el cuento ilustrado',
     de: 'Illustriertes Märchen lesen',
+    pt: 'Ler o conto ilustrado',
     ar: 'اقرأ الحكاية المصوّرة',
   },
   comingSoonBtn: {
@@ -86,6 +93,7 @@ export const STORYBOOK_UI = {
     en: 'Illustrated Tale Coming Soon',
     es: 'Cuento ilustrado próximamente',
     de: 'Illustriertes Märchen folgt bald',
+    pt: 'Conto ilustrado em breve',
     ar: 'الحكاية المصوّرة قريبًا',
   },
   pageLabel: {
@@ -93,6 +101,7 @@ export const STORYBOOK_UI = {
     en: 'Page',
     es: 'Página',
     de: 'Seite',
+    pt: 'Página',
     ar: 'الصفحة',
   },
   ofLabel: {
@@ -100,6 +109,7 @@ export const STORYBOOK_UI = {
     en: 'of',
     es: 'de',
     de: 'von',
+    pt: 'de',
     ar: 'من',
   },
   previousBtn: {
@@ -107,6 +117,7 @@ export const STORYBOOK_UI = {
     en: 'Previous',
     es: 'Anterior',
     de: 'Zurück',
+    pt: 'Anterior',
     ar: 'السابق',
   },
   nextBtn: {
@@ -114,6 +125,7 @@ export const STORYBOOK_UI = {
     en: 'Next',
     es: 'Siguiente',
     de: 'Weiter',
+    pt: 'Próxima',
     ar: 'التالي',
   },
   returnBtn: {
@@ -121,6 +133,7 @@ export const STORYBOOK_UI = {
     en: 'Back',
     es: 'Volver',
     de: 'Übersicht',
+    pt: 'Voltar',
     ar: 'العودة',
   },
   keyboardHint: {
@@ -128,6 +141,7 @@ export const STORYBOOK_UI = {
     en: 'Use your keyboard arrow keys or the buttons below to turn the pages.',
     es: 'Use las flechas del teclado o los botones inferiores para pasar las páginas.',
     de: 'Nutzen Sie die Pfeiltasten oder die Schaltflächen unten, um umzublättern.',
+    pt: 'Use as setas do teclado ou os botões abaixo para virar as páginas.',
     ar: 'استخدم أسهم لوحة المفاتيح أو الأزرار أدناه لتقليب الصفحات.',
   },
   adaptedFromVideo: {
@@ -135,6 +149,7 @@ export const STORYBOOK_UI = {
     en: 'Illustrated adaptation based on the Petites sagesses video episode',
     es: 'Adaptación ilustrada a partir del episodio en video de Petites sagesses',
     de: 'Illustrierte Fassung nach der Videoepisode von Petites sagesses',
+    pt: 'Adaptação ilustrada baseada no episódio em vídeo de Petites sagesses',
     ar: 'اقتباس مصوّر مستوحى من حلقة الفيديو لحكم صغيرة',
   },
 };
@@ -1420,10 +1435,16 @@ const ALL_STORIES_AR: Record<string, IllustratedStoryAr> = {
   ...ILLUSTRATED_STORIES_AR_PART_2,
 };
 
+const ALL_STORIES_PT: Record<string, IllustratedStoryPt> = {
+  ...ILLUSTRATED_STORIES_PT_PART_1,
+  ...ILLUSTRATED_STORIES_PT_PART_2,
+};
+
 function hydrateIllustratedStory(
   story: TrilingualIllustratedStory,
   deStory: IllustratedStoryDe,
   arStory: IllustratedStoryAr,
+  ptStory: IllustratedStoryPt,
 ): IllustratedStory {
   return {
     taleId: story.taleId,
@@ -1431,27 +1452,32 @@ function hydrateIllustratedStory(
       ...story.sourceNote,
       de: deStory.sourceNote,
       ar: arStory.sourceNote,
+      pt: ptStory.sourceNote,
     },
     pages: story.pages.map((page, index) => {
       const dePage = deStory.pages[index];
       const arPage = arStory.pages[index];
+      const ptPage = ptStory.pages[index];
       return {
         pageNumber: page.pageNumber,
         chapterTitle: {
           ...page.chapterTitle,
           de: dePage.chapterTitle,
           ar: arPage.chapterTitle,
+          pt: ptPage.chapterTitle,
         },
         paragraphs: {
           ...page.paragraphs,
           de: dePage.paragraphs,
           ar: arPage.paragraphs,
+          pt: ptPage.paragraphs,
         },
         highlightQuote: page.highlightQuote
           ? {
               ...page.highlightQuote,
               de: dePage.highlightQuote ?? '',
               ar: arPage.highlightQuote ?? '',
+              pt: ptPage.highlightQuote ?? '',
             }
           : undefined,
         image: page.image,
@@ -1460,11 +1486,13 @@ function hydrateIllustratedStory(
           ...page.imageAlt,
           de: dePage.imageAlt,
           ar: arPage.imageAlt,
+          pt: ptPage.imageAlt,
         },
         caption: {
           ...page.caption,
           de: dePage.caption,
           ar: arPage.caption,
+          pt: ptPage.caption,
         },
       };
     }),
@@ -1480,7 +1508,12 @@ export const ILLUSTRATED_STORIES: Record<string, IllustratedStory> =
   Object.fromEntries(
     Object.entries(RAW_ILLUSTRATED_STORIES).map(([id, story]) => [
       id,
-      hydrateIllustratedStory(story, ALL_STORIES_DE[id], ALL_STORIES_AR[id]),
+      hydrateIllustratedStory(
+        story,
+        ALL_STORIES_DE[id],
+        ALL_STORIES_AR[id],
+        ALL_STORIES_PT[id],
+      ),
     ]),
   );
 

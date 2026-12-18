@@ -32,9 +32,11 @@ export function TaleDetailView({
         ? 'Sylvi Belleau (Sylvette la lechuza)'
         : lang === 'de'
           ? 'Sylvi Belleau (Sylvette die Eule)'
-          : lang === 'ar'
-            ? 'سيلفي بيلو (سيلفيت البومة)'
-            : tale.authors.host;
+          : lang === 'pt'
+            ? 'Sylvi Belleau (Sylvette a coruja)'
+            : lang === 'ar'
+              ? 'سيلفي بيلو (سيلفيت البومة)'
+              : tale.authors.host;
 
   const localizedChildGuest =
     tale.authors.childGuest === 'Enfant invité·e de la série Festilou'
@@ -44,9 +46,11 @@ export function TaleDetailView({
           ? 'Niño/a invitado/a (serie Festilou)'
           : lang === 'de'
             ? 'Gastkind (Festilou-Reihe)'
-            : lang === 'ar'
-              ? 'طفل ضيف (سلسلة فيستيلو)'
-              : tale.authors.childGuest
+            : lang === 'pt'
+              ? 'Criança convidada (série Festilou)'
+              : lang === 'ar'
+                ? 'طفل ضيف (سلسلة فيستيلو)'
+                : tale.authors.childGuest
       : tale.authors.childGuest;
 
   return (
@@ -172,7 +176,7 @@ export function TaleDetailView({
                   <p className="mt-2 font-serif italic text-xl leading-relaxed text-[#1C1917]">
                     {lang === 'de'
                       ? `„${tale.wisdomQuestion[lang]}“`
-                      : lang === 'en'
+                      : lang === 'en' || lang === 'pt'
                         ? `“${tale.wisdomQuestion[lang]}”`
                         : lang === 'ar'
                           ? `«${tale.wisdomQuestion[lang]}»`
