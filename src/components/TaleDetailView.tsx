@@ -85,7 +85,7 @@ export function TaleDetailView({
         </div>
       </div>
 
-      {/* Editorial Tale Header: Metadata, Title, Origin & Storyteller above the Illustration */}
+      {/* Editorial Tale Header: Metadata, Title, Storyteller & Small Wisdom above the Illustration */}
       <header className="mt-8 sm:mt-10 max-w-4xl">
         <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
           <span className="font-medium text-[#1E3A5F]">
@@ -112,11 +112,32 @@ export function TaleDetailView({
           </span>
           <p className="text-stone-600 leading-relaxed">{tale.origin[lang]}</p>
         </div>
+
+        {/* Sylvette's Small Wisdom Reflection directly beneath the title */}
+        <aside className="mt-6 py-5 border-y border-stone-300/80">
+          <div className="flex items-start gap-4">
+            <OwlEmblem className="w-14 h-14 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-medium text-stone-500">
+                {UI_COPY.detail.wisdomHeading[lang]} · {tale.wisdomTheme[lang]}
+              </p>
+              <p className="mt-1.5 font-serif italic text-lg sm:text-xl leading-relaxed text-[#1C1917]">
+                {lang === 'de'
+                  ? `„${tale.wisdomQuestion[lang]}“`
+                  : lang === 'en' || lang === 'pt'
+                    ? `“${tale.wisdomQuestion[lang]}”`
+                    : lang === 'ar'
+                      ? `«${tale.wisdomQuestion[lang]}»`
+                      : `« ${tale.wisdomQuestion[lang]} »`}
+              </p>
+            </div>
+          </div>
+        </aside>
       </header>
 
       {/* Main Spread: Illustration Plate + Summary on Left, Listening & Credits on Right */}
       <div className="mt-7 sm:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Primary Column: Framed Illustration Plate followed directly by Summary & Wisdom */}
+        {/* Primary Column: Framed Illustration Plate followed directly by Summary */}
         <div className="lg:col-span-7">
           <figure>
             <div className="bg-[#EFECE4] border border-stone-200/90 rounded-xl p-3 sm:p-5">
@@ -142,15 +163,11 @@ export function TaleDetailView({
           </figure>
 
           {/* Literary Summary directly below the Illustration */}
-          <section aria-labelledby="summary-heading" className="mt-8 sm:mt-10 max-w-prose">
-            <h2
-              id="summary-heading"
-              className="font-serif text-2xl sm:text-3xl font-medium text-[#1C1917]"
-            >
-              {UI_COPY.detail.summaryHeading[lang]}
-            </h2>
-
-            <div className="mt-5 space-y-5 text-base leading-[1.8] text-[#292524]">
+          <section
+            aria-label={UI_COPY.detail.summaryHeading[lang]}
+            className="mt-6 sm:mt-8 max-w-prose"
+          >
+            <div className="space-y-5 text-base leading-[1.8] text-[#292524]">
               {tale.summaryParagraphs[lang].map((paragraph, index) => (
                 <p
                   key={index}
@@ -164,27 +181,6 @@ export function TaleDetailView({
                 </p>
               ))}
             </div>
-
-            {/* Sylvette's Small Wisdom Reflection */}
-            <aside className="mt-10 py-7 border-y border-stone-300/80">
-              <div className="flex items-start gap-4">
-                <OwlEmblem className="w-12 h-12 text-[#1E3A5F] shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-xs font-medium text-stone-500">
-                    {UI_COPY.detail.wisdomHeading[lang]} · {tale.wisdomTheme[lang]}
-                  </p>
-                  <p className="mt-2 font-serif italic text-xl leading-relaxed text-[#1C1917]">
-                    {lang === 'de'
-                      ? `„${tale.wisdomQuestion[lang]}“`
-                      : lang === 'en' || lang === 'pt'
-                        ? `“${tale.wisdomQuestion[lang]}”`
-                        : lang === 'ar'
-                          ? `«${tale.wisdomQuestion[lang]}»`
-                          : `« ${tale.wisdomQuestion[lang]} »`}
-                  </p>
-                </div>
-              </div>
-            </aside>
           </section>
         </div>
 

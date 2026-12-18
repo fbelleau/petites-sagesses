@@ -683,7 +683,7 @@ export const ILLUSTRATED_STORIES_PART_2: Record<string, TrilingualIllustratedSto
             'Los vendedores agradecen tanto su ayuda que cada día le regalan un pequeño obsequio, aunque llevarlo sano y salvo hasta casa no es sencillo cuando una camina soñando despierta.',
           ],
         },
-        image: STORY_IMAGES.tale10,
+        image: STORY_IMAGES.poirierP1,
         imageAlt: {
           fr: 'Illustration à l’aquarelle botanique de Jacqueline marchant avec son panier sous le grand poirier en fleurs le long du chemin de campagne',
           en: 'Botanical watercolor illustration of dreamy Jacqueline strolling with her wicker basket beneath the blossoming golden pear tree along the country lane',
@@ -716,7 +716,7 @@ export const ILLUSTRATED_STORIES_PART_2: Record<string, TrilingualIllustratedSto
             'Contenta, la niña vuelve canturreando mientras mira nubes con forma de ovejas… ¡hasta que la moneda se le escurre de los dedos sin darse cuenta!',
           ],
         },
-        customPlate: 'jacqueline-marche',
+        image: STORY_IMAGES.poirierP2,
         imageAlt: {
           fr: 'Planche illustrée des étals ensoleillés du marché de village avec paniers de poires, beurre frais et auvent rayé',
           en: 'Illustrated plate of sunlit village market stalls with striped awnings and wicker baskets of golden pears and fresh butter',
@@ -754,7 +754,7 @@ export const ILLUSTRATED_STORIES_PART_2: Record<string, TrilingualIllustratedSto
           en: '“Honestly, Mama, I followed your advice down to the very last word!”',
           es: '«¡Pero mamá, si seguí tu consejo exactamente como me dijiste!»',
         },
-        customPlate: 'jacqueline-nuages',
+        image: STORY_IMAGES.poirierP3,
         imageAlt: {
           fr: 'Planche illustrée du chemin fleuri sous de grands nuages rêveurs avec le panier d’osier et un ruban flottant au vent',
           en: 'Illustrated plate of the sunlit wildflower lane beneath puffy daydream clouds with a wicker basket and fluttering ribbon',
@@ -787,7 +787,7 @@ export const ILLUSTRATED_STORIES_PART_2: Record<string, TrilingualIllustratedSto
             '«Verás, Jacqueline, un buen consejo no es una fórmula única para todo: primero hay que observar con atención lo que tenemos entre las manos.»',
           ],
         },
-        customPlate: 'jacqueline-conseils',
+        image: STORY_IMAGES.poirierP4,
         imageAlt: {
           fr: 'Planche illustrée d’une cuisine de campagne ensoleillée avec théière en terre cuite, fenêtre sur le jardin et bulles de conversation',
           en: 'Illustrated plate of a sunlit country kitchen with terracotta teapot, garden window, and warm conversation bubbles',
@@ -820,7 +820,7 @@ export const ILLUSTRATED_STORIES_PART_2: Record<string, TrilingualIllustratedSto
             'Esa tarde, bajo las ramas cargadas de peras maduras y flores blancas, Jacqueline y su mamá comparten una tarta de peras celebrando tanto la fantasía como la atención.',
           ],
         },
-        customPlate: 'jacqueline-recolte',
+        image: STORY_IMAGES.poirierP5,
         imageAlt: {
           fr: 'Planche illustrée d’un grand poirier doré couvert de poires mûres et de fleurs blanches baigné de lumière du soir',
           en: 'Illustrated plate of a grand golden pear tree laden with ripe pears and ivory blossoms bathed in warm afternoon light',
@@ -853,7 +853,7 @@ export const ILLUSTRATED_STORIES_PART_2: Record<string, TrilingualIllustratedSto
             'La pequeña sabiduría de este cuento enseña que escuchar buenos consejos es valioso, y pensar cómo adaptarlos a cada nueva situación es aún más sabio.',
           ],
         },
-        customPlate: 'jacqueline-sylvette',
+        image: STORY_IMAGES.sylvetteGeneral,
         imageAlt: {
           fr: 'Planche illustrée de Sylvette la chouette perchée sur une branche de poirier fleuri avec sa lanterne, son livre ouvert et une poire dorée',
           en: 'Illustrated plate of Sylvette the Owl perched on a flowering pear branch beside her brass lantern, open storybook, and a golden pear',

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Headphones } from 'lucide-react';
+import { ArrowRight, ExternalLink, Headphones } from 'lucide-react';
 import { Language, TALES, Tale, TaleCategory, UI_COPY } from '../data/tales';
-import { OwlEmblem } from './OwlEmblem';
+import { OwlEmblem, PETITES_SAGESSES_LOGO_URL } from './OwlEmblem';
 import { SafeImage } from './SafeImage';
 import { TaleCoverArtwork } from './TaleCoverArtwork';
 
@@ -14,9 +14,6 @@ type FilterValue = 'all' | TaleCategory;
 
 export function HomeView({ lang, onSelectTale }: HomeViewProps) {
   const [filter, setFilter] = useState<FilterValue>('all');
-  const [featuredIndex, setFeaturedIndex] = useState(0);
-
-  const featuredTale = TALES[featuredIndex] ?? TALES[0];
 
   const filteredTales =
     filter === 'all' ? TALES : TALES.filter((tale) => tale.category === filter);
@@ -24,48 +21,29 @@ export function HomeView({ lang, onSelectTale }: HomeViewProps) {
   const traditionalCount = TALES.filter((t) => t.category === 'traditional').length;
   const creationCount = TALES.filter((t) => t.category === 'creation').length;
 
-  const scrollToCollection = () => {
-    const el = document.getElementById('contes');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <div className="editorial-fade">
       {/* Editorial Hero & Mission Spread */}
       <section
         id="mission"
-        className="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24"
+        className="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* Left column: Mission & Primary Focal Anchor */}
-          <div className="lg:col-span-7 flex flex-col justify-between">
-            <div>
-              <p className="text-xs sm:text-[13px] font-medium text-stone-500 tracking-wide mb-4">
-                {UI_COPY.hero.kicker[lang]}
-              </p>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.08] font-medium tracking-tight text-[#1C1917] max-w-2xl">
-                {UI_COPY.hero.headline[lang]}
-              </h1>
-              <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#292524] max-w-prose">
-                {UI_COPY.hero.missionLead[lang]}
-              </p>
-              <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-stone-600 max-w-prose">
-                {UI_COPY.hero.missionBody[lang]}
-              </p>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-7">
+            <p className="text-xs sm:text-[13px] font-medium text-stone-500 tracking-wide mb-4">
+              {UI_COPY.hero.kicker[lang]}
+            </p>
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.08] font-medium tracking-tight text-[#1C1917] max-w-2xl">
+              {UI_COPY.hero.headline[lang]}
+            </h1>
+            <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#292524] max-w-prose">
+              {UI_COPY.hero.missionLead[lang]}
+            </p>
+            <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-stone-600 max-w-prose">
+              {UI_COPY.hero.missionBody[lang]}
+            </p>
 
             <div className="mt-8 pt-6 border-t border-stone-200/80 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <button
-                type="button"
-                onClick={scrollToCollection}
-                className="inline-flex items-center gap-2.5 px-5 py-3 text-sm font-medium text-white bg-[#1E3A5F] hover:bg-[#152A47] rounded-lg transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E3A5F]"
-              >
-                <span>{UI_COPY.hero.primaryCta[lang]}</span>
-                <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
-              </button>
-
               <a
                 href="https://linktr.ee/petites.sagesses"
                 target="_blank"
@@ -79,85 +57,14 @@ export function HomeView({ lang, onSelectTale }: HomeViewProps) {
             </div>
           </div>
 
-          {/* Right column: Curated Framed Plate Preview */}
-          <div className="lg:col-span-5 flex flex-col">
-            <div className="flex-1 flex flex-col justify-between bg-[#EFECE4] border border-stone-200/90 rounded-xl p-4 sm:p-5">
-              <div>
-                <div className="flex items-center justify-between gap-4 text-xs text-stone-600 mb-3">
-                  <span className="font-medium">{UI_COPY.hero.featuredLabel[lang]}</span>
-                  <span className="tabular-nums font-medium text-stone-500">
-                    {featuredTale.number} / {String(TALES.length).padStart(2, '0')}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onSelectTale(featuredTale)}
-                  className="group block w-full text-start cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E3A5F] rounded-lg"
-                >
-                  <div className="aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#E6E0D3]">
-                    {featuredTale.artworkPlate ? (
-                      <TaleCoverArtwork
-                        plateId={featuredTale.artworkPlate}
-                        alt={featuredTale.imageAlt[lang]}
-                        className="transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <SafeImage
-                        src={featuredTale.image}
-                        alt={featuredTale.imageAlt[lang]}
-                        fallbackTitle={featuredTale.title[lang]}
-                        className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                      />
-                    )}
-                  </div>
-                  <div className="mt-4 flex items-baseline justify-between gap-4">
-                    <div>
-                      <h2 className="font-serif text-xl font-medium text-[#1C1917] group-hover:text-[#1E3A5F] transition-colors duration-150">
-                        {featuredTale.title[lang]}
-                      </h2>
-                      <p className="text-xs text-stone-600 mt-1">
-                        {UI_COPY.collection.byPrefix[lang]} {featuredTale.authors.storyteller}
-                      </p>
-                    </div>
-                    <span className="text-xs font-medium text-[#1E3A5F] inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                      {UI_COPY.hero.openTale[lang]}
-                      <ArrowRight
-                        className="w-3.5 h-3.5 rtl:rotate-180 transition-transform duration-200 ltr:group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </div>
-                </button>
-              </div>
-
-              {/* Clean prev / next plate selector for all tales */}
-              <div className="mt-5 pt-4 border-t border-stone-300/60 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setFeaturedIndex((prev) => (prev - 1 + TALES.length) % TALES.length)
-                    }
-                    aria-label={UI_COPY.detail.previousTale[lang]}
-                    className="w-8 h-8 inline-flex items-center justify-center rounded-md border border-stone-300/80 text-stone-700 hover:bg-stone-300/50 hover:text-[#1C1917] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F]"
-                  >
-                    <ChevronLeft className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setFeaturedIndex((prev) => (prev + 1) % TALES.length)}
-                    aria-label={UI_COPY.detail.nextTale[lang]}
-                    className="w-8 h-8 inline-flex items-center justify-center rounded-md border border-stone-300/80 text-stone-700 hover:bg-stone-300/50 hover:text-[#1C1917] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F]"
-                  >
-                    <ChevronRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
-                  </button>
-                </div>
-                <span className="text-xs text-stone-500 truncate max-w-[14rem]">
-                  {featuredTale.wisdomTheme[lang]}
-                </span>
-              </div>
-            </div>
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <img
+              src={PETITES_SAGESSES_LOGO_URL}
+              alt="Petites sagesses — Logo © Sylvain Rivard"
+              referrerPolicy="no-referrer"
+              loading="eager"
+              className="w-full max-w-[20rem] sm:max-w-[23rem] lg:max-w-full aspect-square object-contain rounded-2xl"
+            />
           </div>
         </div>
       </section>
@@ -307,7 +214,7 @@ export function HomeView({ lang, onSelectTale }: HomeViewProps) {
             {/* Left: Sylvette emblem, pull quote & pillars */}
             <div className="lg:col-span-7">
               <div className="flex items-center gap-4 mb-6">
-                <OwlEmblem className="w-16 h-16 text-[#1E3A5F] shrink-0" />
+                <OwlEmblem className="w-16 h-16 shrink-0" />
                 <div>
                   <p className="text-xs font-medium text-stone-500 tracking-wide">
                     {UI_COPY.missionSection.kicker[lang]}

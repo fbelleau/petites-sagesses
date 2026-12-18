@@ -63,6 +63,11 @@ import sireneP5Fete from '../assets/images/sirene_p5_fete_1797569728613.jpg';
 import sireneP6Sylvette from '../assets/images/sirene_p6_sylvette_1797569709448.jpg';
 
 import tale10PoirierJacqueline from '../assets/images/tale_10_poirier_jacqueline_1797567375592.jpg';
+import poirierP1Chemin from '../assets/images/poirier_p1_chemin_1797574520240.jpg';
+import poirierP2Marche from '../assets/images/poirier_p2_marche_1797574519600.jpg';
+import poirierP3Nuages from '../assets/images/poirier_p3_nuages_1797574521000.jpg';
+import poirierP4Cuisine from '../assets/images/poirier_p4_cuisine_1797574522142.jpg';
+import poirierP5Recolte from '../assets/images/poirier_p5_recolte_1797574523952.jpg';
 
 import tale11PlumeMagique from '../assets/images/tale_11_plume_magique_1797567377432.jpg';
 import plumeP2Inconnu from '../assets/images/plume_p2_inconnu_1797569783082.jpg';
@@ -149,6 +154,11 @@ export const STORY_IMAGES = {
   sireneP6: sireneP6Sylvette,
 
   tale10: tale10PoirierJacqueline,
+  poirierP1: poirierP1Chemin,
+  poirierP2: poirierP2Marche,
+  poirierP3: poirierP3Nuages,
+  poirierP4: poirierP4Cuisine,
+  poirierP5: poirierP5Recolte,
 
   tale11: tale11PlumeMagique,
   plumeP2: plumeP2Inconnu,
