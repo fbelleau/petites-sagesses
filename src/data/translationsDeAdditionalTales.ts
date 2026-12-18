@@ -255,21 +255,21 @@ export const ADDITIONAL_TALES_DE: Record<string, AdditionalTaleDe> = {
   },
   '20': {
     title: 'Biber hat sein Haus verloren',
-    origin: 'Originalmärchen aus Québec · Alexandre Matte',
+    origin: 'Franko-ontarisches Originalmärchen · Alexandre Matte',
     teaser:
-      'Nach drei Tagen harter Arbeit reißt ein plötzliches Unwetter Bibers brandneue Burg fort. Findet er die Kraft, wieder von vorn zu beginnen?',
+      'Nach drei Tagen harter Arbeit reißt ein plötzliches Unwetter Bibers Damm fort. Können Elch, Hase und Schildkröte ihm den Mut zum Neubau zurückschenken?',
     summaryParagraphs: [
-      'Nach drei langen Tagen voller Sägen, Stapeln und Flechten stellt Biber endlich seine gemütliche Burg am Fluss fertig. Doch plötzlich bricht ein heftiges Gewitter los, und die reißende Strömung trägt sein ganzes Werk davon – erschöpft und traurig bleibt er zurück.',
-      'Mit Einfühlungsvermögen und Schwung von Alexandre Matte erzählt, begleitet dieses Originalmärchen Kinder bei kleinen und großen Enttäuschungen: Wie nehmen wir unsere Traurigkeit an, schöpfen neuen Atem und finden den Mut zum Neuanfang?',
+      'Nach drei langen Tagen harter Arbeit stellt Biber endlich seinen Damm am Fluss fertig. Doch ein heftiges Gewitter reißt sein ganzes Werk davon. Tieftraurig weint er den ganzen Tag, während nacheinander ein Elch, ein Hase und schließlich eine geduldige Schildkröte vorbeikommen und ihre Hilfe anbieten.',
+      'Mit Einfühlungsvermögen von Alexandre Matte erzählt, begleitet dieses Originalmärchen Kinder bei Enttäuschungen: Wie nehmen wir unsere Traurigkeit an und schöpfen durch Freundschaft neuen Mut zum Neuanfang?',
     ],
-    wisdomTheme: 'Widerstandskraft & Durchhaltevermögen',
+    wisdomTheme: 'Widerstandskraft, Hilfsbereitschaft & Ausdauer',
     wisdomQuestion:
-      'Wenn etwas, das du mit viel Mühe gebaut hast, kaputtgeht – was hilft dir dabei, wieder Lust zum Neustart zu finden?',
+      'Wenn etwas, das du mit viel Mühe gebaut hast, kaputtgeht – was hilft dir, die Hilfe deiner Freunde anzunehmen und neu zu starten?',
     imageAlt:
-      'Illustrierte Buchtafel eines entschlossenen Bibers, der einen frischen Zweig zu seiner Flussburg trägt, während nach dem Sturm die Sonne durchbricht',
+      'Illustration im indigenen Woodland-Stil aus Québec: Der Biber legt stolz den letzten grünen Zweig auf seinen Flussdamm',
     plateCaption:
-      'Tafel 20 — Nach dem Sturm sammelt Biber Zweig um Zweig neuen Mut.',
-    sourceOrAdaptation: 'Originalmärchen von Alexandre Matte',
+      'Tafel 20 — Nach dem Sturm baut Biber gemeinsam mit seinen Freunden neu auf.',
+    sourceOrAdaptation: 'Originalmärchen von Alexandre Matte (Petites sagesses)',
   },
   '21': {
     title: 'Der kleine Hahn und der Sultan',
@@ -509,7 +509,7 @@ export const ADDITIONAL_TALES_DE: Record<string, AdditionalTaleDe> = {
     wisdomQuestion:
       'Wenn um dich herum alles laut und trubelig wirkt – was hilft dir dabei, im Inneren ein wenig Ruhe zu finden?',
     imageAlt:
-      'Illustrierte Buchtafel eines großen belaubten Baumes auf einer friedlichen Lichtung, dessen goldene Blätter im Wind über einer ruhenden Holzfälleraxt flüstern',
+      'Illustration im akadischen Stil am Meer: Ein Holzfäller ruht unter einem großen Baum mit flüsternden Blättern oberhalb bunter Küstenhäuser, eines Holzstegs und eines Leuchtturms',
     plateCaption:
       'Tafel 33 — Unter dem großen Baum, wo selbst die Blätter mitreden.',
     sourceOrAdaptation:
@@ -547,7 +547,7 @@ export const ADDITIONAL_TALES_DE: Record<string, AdditionalTaleDe> = {
     wisdomQuestion:
       'Wie wird eine Mahlzeit oder ein Spiel noch schöner, wenn jeder einen kleinen eigenen Beitrag dazu gibt?',
     imageAlt:
-      'Illustrierte Buchtafel eines dampfenden Kessels über einem Lagerfeuer am Meer mit drei glatten Flusssteinen und goldenem Gemüse neben Ti-Jeans rotem Reisebündel',
+      'Illustration im Stil bretonischer Seeleute des 19. Jahrhunderts: Ti-Jean im gestreiften Matrosenhemd rührt auf einem Granithafen in einem Kessel mit Dreisteinesuppe, umgeben von Seeleuten und Dorfbewohnern mit Gemüse und Brot',
     plateCaption:
       'Tafel 35 — Die wundersame Dreisteinesuppe auf dem Weg ans Meer.',
     sourceOrAdaptation:
@@ -566,7 +566,7 @@ export const ADDITIONAL_TALES_DE: Record<string, AdditionalTaleDe> = {
     wisdomQuestion:
       'Warum ist es oft eine unerwartete Begegnung unterwegs, die uns hilft, unsere größten Wege zu meistern?',
     imageAlt:
-      'Illustrierte Buchtafel einer verzierten Birkenrinden-Schachtel, die unter einem achtstrahligen Mi’kmaw-Stern in einem stillen Sternenwald leuchtet',
+      'Illustration im indigenen Kunsthandwerksstil der Côte-Nord von Québec: eine mit Fichtenwurzeln genähte und blumenbestickte Birkenrindenschachtel, die auf borealem Moos neben Bogen, Köcher und Perlenmokassins unter Nordlichtern leuchtet',
     plateCaption:
       'Tafel 36 — Das geheimnisvolle Leuchten der magischen Schachtel im Herzen des Waldes.',
     sourceOrAdaptation:
@@ -585,7 +585,7 @@ export const ADDITIONAL_TALES_DE: Record<string, AdditionalTaleDe> = {
     wisdomQuestion:
       'Wenn dir eine Aufgabe am Anfang unmöglich erscheint – wie können Ausdauer und die Hilfe von Freunden alles verändern?',
     imageAlt:
-      'Illustrierte Buchtafel eines rosafarbenen Wollknäuels mit gekreuzten Holzstricknadeln unter drei leuchtenden Feen über einer gewebten Decke',
+      'Illustration im Stil französischer Märchen des 18. Jahrhunderts: Die kleine Anna sitzt im Mondschein auf einer Steinbank, während drei Feen in Pastellkleidern mit einem leuchtenden Wollknäuel zauberhaft eine rosa Decke stricken',
     plateCaption:
       'Tafel 37 — Ein Feenversprechen rund um das Wollknäuel und die Decke.',
     sourceOrAdaptation:

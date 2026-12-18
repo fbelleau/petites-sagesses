@@ -853,7 +853,7 @@ export const ILLUSTRATED_STORIES_PART_2: Record<string, TrilingualIllustratedSto
             'La pequeña sabiduría de este cuento enseña que escuchar buenos consejos es valioso, y pensar cómo adaptarlos a cada nueva situación es aún más sabio.',
           ],
         },
-        image: STORY_IMAGES.sylvetteGeneral,
+        image: STORY_IMAGES.poirierP6,
         imageAlt: {
           fr: 'Planche illustrée de Sylvette la chouette perchée sur une branche de poirier fleuri avec sa lanterne, son livre ouvert et une poire dorée',
           en: 'Illustrated plate of Sylvette the Owl perched on a flowering pear branch beside her brass lantern, open storybook, and a golden pear',
@@ -1248,7 +1248,7 @@ export const ILLUSTRATED_STORIES_PART_2: Record<string, TrilingualIllustratedSto
             'Y allá arriba en el cielo despejado, atraído por esa música que respeta su libertad, el pájaro azul regresa volando sobre las montañas para unir su canto libre al de Samik.',
           ],
         },
-        customPlate: 'samik-chant',
+        image: STORY_IMAGES.samikP5,
         imageAlt: {
           fr: 'Planche illustrée d’une bouteille sifflante en terre cuite émettant des notes dorées tandis que l’oiseau bleu plane librement dans le ciel des Andes',
           en: 'Illustrated plate of a terracotta whistling vessel releasing golden musical notes while the radiant blue songbird soars freely across the Andean sky',
@@ -1281,7 +1281,7 @@ export const ILLUSTRATED_STORIES_PART_2: Record<string, TrilingualIllustratedSto
             'La pequeña sabiduría de esta historia recuerda que amar de verdad a un ave o a un amigo nunca es encerrarlo, sino cuidar sus alas y celebrar su libertad.',
           ],
         },
-        customPlate: 'samik-sylvette',
+        image: STORY_IMAGES.samikP6,
         imageAlt: {
           fr: 'Planche illustrée de Sylvette la chouette perchée au-dessus d’une frise andine avec sa lanterne, son livre ouvert et une bouteille sifflante en argile',
           en: 'Illustrated plate of Sylvette the Owl perched above an Andean geometric motif beside her brass lantern, open storybook, and a terracotta whistling vessel',

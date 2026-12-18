@@ -745,41 +745,145 @@ export function TaleCoverArtwork({ plateId, alt, className = '' }: TaleCoverArtw
         <g>
           <defs>
             <linearGradient id={g1} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#E78A4E" />
-              <stop offset="52%" stopColor="#F5C469" />
-              <stop offset="100%" stopColor="#C96D3B" />
+              <stop offset="0%" stopColor="#B83B24" />
+              <stop offset="32%" stopColor="#E97B35" />
+              <stop offset="68%" stopColor="#F9C75E" />
+              <stop offset="100%" stopColor="#D67C32" />
+            </linearGradient>
+            <radialGradient id={g2} cx="68%" cy="28%" r="42%">
+              <stop offset="0%" stopColor="#FFF8D6" stopOpacity="0.98" />
+              <stop offset="38%" stopColor="#FFE082" stopOpacity="0.82" />
+              <stop offset="100%" stopColor="#E97B35" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id={g3} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#B25826" />
+              <stop offset="100%" stopColor="#6D2F14" />
             </linearGradient>
           </defs>
+          {/* Glowing golden-hour savanna sky */}
           <rect width="800" height="600" fill={`url(#${g1})`} />
-          {/* Radiant savanna sun */}
-          <circle cx="620" cy="145" r="72" fill="#FFF1C2" opacity="0.88" />
-          {/* Distant savanna hills & acacia silhouettes */}
-          <path d="M0 375 Q220 330 480 370 T800 350 L800 600 L0 600 Z" fill="#B85D32" />
-          <path d="M0 445 Q310 405 580 440 T800 420 L800 600 L0 600 Z" fill="#8C4323" />
-          {/* Hanging acacia branch from left */}
-          <path d="M0 190 Q175 160 335 235" fill="none" stroke="#4F2D1D" strokeWidth="18" strokeLinecap="round" />
-          <ellipse cx="145" cy="155" rx="115" ry="38" fill="#466B3E" />
-          <ellipse cx="265" cy="195" rx="85" ry="30" fill="#5A824E" />
-          {/* Clever monkey leaning down from the branch holding a long vine */}
-          <g transform="translate(290, 245)">
-            <circle cx="0" cy="0" r="28" fill="#6E4427" />
-            <circle cx="-24" cy="-4" r="10" fill="#A6744C" />
-            <circle cx="24" cy="-4" r="10" fill="#A6744C" />
-            <ellipse cx="0" cy="6" rx="19" ry="15" fill="#D9A87E" />
-            <circle cx="-7" cy="-2" r="3.2" fill="#1C1917" />
-            <circle cx="7" cy="-2" r="3.2" fill="#1C1917" />
-            <path d="M-8 10 Q0 16 8 10" fill="none" stroke="#4A2B18" strokeWidth="2.5" strokeLinecap="round" />
-            {/* Vine rope dangling toward the pit */}
-            <path d="M18 28 Q68 95 95 190" fill="none" stroke="#76A052" strokeWidth="6" strokeLinecap="round" />
+          <rect width="800" height="600" fill={`url(#${g2})`} />
+
+          {/* Sweeping warm twilight clouds */}
+          <path d="M40 95 Q130 68 235 90 Q310 72 390 102 Q265 118 145 112 Z" fill="#FDE1A0" opacity="0.32" />
+          <path d="M460 66 Q565 44 690 72 Q750 65 800 84 L800 106 Q650 100 500 94 Z" fill="#FFF1C2" opacity="0.28" />
+
+          {/* Radiant low African sun */}
+          <circle cx="565" cy="175" r="96" fill="#FFE8A3" opacity="0.32" />
+          <circle cx="565" cy="175" r="64" fill="#FFF7D4" opacity="0.95" />
+
+          {/* Soaring savanna birds */}
+          <g fill="none" stroke="#6E2E14" strokeWidth="2.6" strokeLinecap="round" opacity="0.72">
+            <path d="M465 128 Q474 119 483 128 Q492 119 501 128" />
+            <path d="M512 108 Q519 101 526 108 Q533 101 540 108" />
+            <path d="M635 136 Q642 130 649 136 Q656 130 663 136" />
           </g>
-          {/* Deep earthen pit & lion's golden mane peeking up */}
-          <ellipse cx="470" cy="495" rx="155" ry="52" fill="#3B1D12" />
-          <g transform="translate(470, 468)">
-            <circle cx="0" cy="0" r="56" fill="#C46A28" />
-            <circle cx="0" cy="4" r="38" fill="#E8A94A" />
-            <circle cx="-13" cy="-4" r="4" fill="#1C1917" />
-            <circle cx="13" cy="-4" r="4" fill="#1C1917" />
-            <polygon points="-7,8 7,8 0,16" fill="#6E351B" />
+
+          {/* Iconic sandstone kopje / savanna rock promontory in the distance */}
+          <path d="M430 355 L525 268 L630 236 L678 242 L612 292 L715 352 Z" fill="#9E4520" opacity="0.88" />
+          <path d="M525 268 L630 236 L678 242 L582 276 Z" fill="#C96930" opacity="0.72" />
+
+          {/* Distant umbrella acacia silhouettes */}
+          <g fill="#7C3418" opacity="0.82">
+            <rect x="688" y="294" width="6" height="58" rx="2" />
+            <path d="M645 298 Q691 274 738 298 Q712 306 668 304 Z" />
+            <rect x="424" y="318" width="5" height="44" rx="2" />
+            <path d="M390 322 Q426 304 462 322 Z" />
+          </g>
+
+          {/* Rolling golden savanna plains */}
+          <path d="M0 365 Q190 324 415 356 T800 342 L800 600 L0 600 Z" fill="#C86A2B" />
+          <path d="M0 418 Q250 378 515 414 T800 392 L800 600 L0 600 Z" fill={`url(#${g3})`} />
+
+          {/* Foreground savanna grass silhouettes */}
+          <g stroke="#4E210F" strokeWidth="3.2" strokeLinecap="round" fill="none" opacity="0.78">
+            <path d="M42 595 Q52 548 68 525" />
+            <path d="M58 595 Q62 552 50 530" />
+            <path d="M74 595 Q85 556 96 538" />
+            <path d="M722 595 Q710 546 694 522" />
+            <path d="M740 595 Q746 550 760 526" />
+            <path d="M758 595 Q772 560 784 542" />
+          </g>
+
+          {/* Deep earthen pit with terraced sunlit rim */}
+          <ellipse cx="495" cy="505" rx="185" ry="62" fill="#8C3E1C" />
+          <ellipse cx="495" cy="512" rx="164" ry="52" fill="#2F140A" />
+          <path d="M332 512 Q495 456 658 512" fill="none" stroke="#E08B42" strokeWidth="4" opacity="0.55" />
+
+          {/* Expressive golden-maned lion peeking up from the pit */}
+          <g transform="translate(495, 472)">
+            {/* Flowing sculpted russet-amber mane */}
+            <path
+              d="M-66 28 C-78 -10 -58 -58 -22 -64 C-6 -76 16 -76 32 -62 C68 -54 82 -6 66 30 C44 48 -42 50 -66 28 Z"
+              fill="#8D3B16"
+            />
+            <path
+              d="M-54 24 C-64 -6 -46 -46 -18 -52 C-2 -62 16 -62 28 -50 C54 -44 64 -4 52 24 Z"
+              fill="#B9541F"
+            />
+            {/* Rounded lion ears */}
+            <circle cx="-38" cy="-36" r="14" fill="#E39D3E" stroke="#7A3414" strokeWidth="3" />
+            <circle cx="-38" cy="-36" r="7" fill="#9E4820" />
+            <circle cx="38" cy="-36" r="14" fill="#E39D3E" stroke="#7A3414" strokeWidth="3" />
+            <circle cx="38" cy="-36" r="7" fill="#9E4820" />
+            {/* Warm golden animated face & brow */}
+            <ellipse cx="0" cy="-2" rx="42" ry="38" fill="#F2B44F" />
+            <ellipse cx="0" cy="14" rx="24" ry="18" fill="#FCE0A2" />
+            {/* Expressive pleading eyes looking upward toward the monkey */}
+            <ellipse cx="-16" cy="-10" rx="8.5" ry="10" fill="#FFFDF5" />
+            <ellipse cx="16" cy="-10" rx="8.5" ry="10" fill="#FFFDF5" />
+            <circle cx="-18" cy="-13" r="4.8" fill="#4A2511" />
+            <circle cx="14" cy="-13" r="4.8" fill="#4A2511" />
+            <circle cx="-19.5" cy="-15" r="1.8" fill="#FFFFFF" />
+            <circle cx="12.5" cy="-15" r="1.8" fill="#FFFFFF" />
+            <path d="M-27 -22 Q-16 -28 -6 -21" fill="none" stroke="#6E2E14" strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M6 -21 Q16 -28 27 -22" fill="none" stroke="#6E2E14" strokeWidth="3.2" strokeLinecap="round" />
+            {/* Broad feline nose & gentle muzzle */}
+            <path d="M-11 4 Q0 -1 11 4 L0 15 Z" fill="#7D331B" />
+            <path d="M0 15 L0 21 M-11 22 Q0 28 11 22" fill="none" stroke="#5A2210" strokeWidth="2.8" strokeLinecap="round" />
+            {/* Paws resting on the rim of the pit */}
+            <ellipse cx="-82" cy="40" rx="22" ry="13" fill="#E9A744" stroke="#6E2E14" strokeWidth="2.5" />
+            <ellipse cx="82" cy="40" rx="22" ry="13" fill="#E9A744" stroke="#6E2E14" strokeWidth="2.5" />
+          </g>
+
+          {/* Gnarled foreground umbrella acacia tree & overhanging branch */}
+          <path d="M0 245 Q135 200 265 215 Q340 224 388 260" fill="none" stroke="#3D1C10" strokeWidth="24" strokeLinecap="round" />
+          <path d="M0 245 Q135 200 265 215 Q340 224 388 260" fill="none" stroke="#69341D" strokeWidth="10" strokeLinecap="round" opacity="0.6" />
+          <path d="M125 210 Q180 148 258 145" fill="none" stroke="#3D1C10" strokeWidth="12" strokeLinecap="round" />
+          <ellipse cx="148" cy="142" rx="145" ry="44" fill="#3B5B2A" />
+          <ellipse cx="268" cy="176" rx="108" ry="34" fill="#4E7334" />
+          <ellipse cx="122" cy="130" rx="95" ry="22" fill="#7CA046" opacity="0.45" />
+
+          {/* Clever, lively savanna monkey perched on the branch holding a leafy vine */}
+          <g transform="translate(304, 214)">
+            {/* Curled animated tail */}
+            <path d="M-24 22 C-72 28 -95 -8 -66 -28 C-48 -40 -30 -24 -42 -12" fill="none" stroke="#6B3C1E" strokeWidth="8.5" strokeLinecap="round" />
+            {/* Body & legs perched on the branch */}
+            <ellipse cx="-6" cy="28" rx="22" ry="26" fill="#7D4927" />
+            <ellipse cx="-2" cy="30" rx="13" ry="18" fill="#D8A779" />
+            {/* Reaching arm holding the braided vine */}
+            <path d="M10 18 Q36 28 46 50" fill="none" stroke="#7D4927" strokeWidth="11" strokeLinecap="round" />
+            {/* Head & ears */}
+            <circle cx="-20" cy="-10" r="11" fill="#7D4927" />
+            <circle cx="-20" cy="-10" r="6" fill="#E3B68B" />
+            <circle cx="22" cy="-12" r="11" fill="#7D4927" />
+            <circle cx="22" cy="-12" r="6" fill="#E3B68B" />
+            <circle cx="2" cy="-8" r="24" fill="#7D4927" />
+            <ellipse cx="6" cy="-4" rx="18" ry="16" fill="#E8BA8E" />
+            {/* Expressive witty eyes looking down at the lion */}
+            <ellipse cx="0" cy="-10" rx="5.2" ry="6.2" fill="#FFFDF5" />
+            <ellipse cx="14" cy="-10" rx="5.2" ry="6.2" fill="#FFFDF5" />
+            <circle cx="2" cy="-8.5" r="2.8" fill="#1C1917" />
+            <circle cx="16" cy="-8.5" r="2.8" fill="#1C1917" />
+            <circle cx="1" cy="-10" r="1" fill="#FFFFFF" />
+            <circle cx="15" cy="-10" r="1" fill="#FFFFFF" />
+            {/* Warm knowing smile */}
+            <path d="M-2 3 Q8 11 18 3" fill="none" stroke="#4D2814" strokeWidth="2.8" strokeLinecap="round" />
+            {/* Long sturdy leafy vine hanging down toward the lion */}
+            <path d="M46 50 Q88 122 108 215" fill="none" stroke="#5E8C3B" strokeWidth="7" strokeLinecap="round" />
+            <path d="M46 50 Q88 122 108 215" fill="none" stroke="#9AC661" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="10 14" />
+            <ellipse cx="78" cy="108" rx="10" ry="5" transform="rotate(-25 78 108)" fill="#6C9E42" />
+            <ellipse cx="95" cy="158" rx="10" ry="5" transform="rotate(20 95 158)" fill="#6C9E42" />
           </g>
         </g>
       )}

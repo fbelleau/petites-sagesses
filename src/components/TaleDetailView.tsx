@@ -1,6 +1,17 @@
-import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, Headphones } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  ExternalLink,
+  Headphones,
+  MessageCircle,
+  Square,
+  Volume2,
+} from 'lucide-react';
+import { DISCUSSION_UI, getTaleDiscussionQuestions } from '../data/discussionQuestions';
 import { STORYBOOK_UI, hasIllustratedStory } from '../data/illustratedStories';
 import { Language, TALES, Tale, UI_COPY } from '../data/tales';
+import { useSpeechReader } from '../hooks/useSpeechReader';
 import { OwlEmblem } from './OwlEmblem';
 import { SafeImage } from './SafeImage';
 import { TaleCoverArtwork } from './TaleCoverArtwork';
@@ -24,6 +35,16 @@ export function TaleDetailView({
   const prevTale = TALES[(currentIndex - 1 + TALES.length) % TALES.length];
   const nextTale = TALES[(currentIndex + 1) % TALES.length];
   const illustratedAvailable = hasIllustratedStory(tale.id);
+  const discussionQuestions = getTaleDiscussionQuestions(tale.id, lang);
+  const { isSupported, isSpeaking, speak, stop } = useSpeechReader(lang, tale.id);
+
+  const handleToggleSpeech = () => {
+    if (isSpeaking) {
+      stop();
+    } else {
+      speak([tale.title[lang], ...tale.summaryParagraphs[lang]]);
+    }
+  };
 
   const localizedHost =
     lang === 'en'
@@ -36,7 +57,9 @@ export function TaleDetailView({
             ? 'Sylvi Belleau (Sylvette a coruja)'
             : lang === 'ar'
               ? 'سيلفي بيلو (سيلفيت البومة)'
-              : tale.authors.host;
+              : lang === 'iu'
+                ? 'ᓯᐅᕕ ᐱᓗ (ᓯᐅᕙᑦ ᐅᒃᐱᒃ)'
+                : tale.authors.host;
 
   const localizedChildGuest =
     tale.authors.childGuest === 'Enfant invité·e de la série Festilou'
@@ -50,7 +73,9 @@ export function TaleDetailView({
               ? 'Criança convidada (série Festilou)'
               : lang === 'ar'
                 ? 'طفل ضيف (سلسلة فيستيلو)'
-                : tale.authors.childGuest
+                : lang === 'iu'
+                  ? 'ᓄᑕᕋᖅ ᖃᐃᖁᔭᐅᔪᖅ (Festilou)'
+                  : tale.authors.childGuest
       : tale.authors.childGuest;
 
   return (
@@ -124,7 +149,7 @@ export function TaleDetailView({
               <p className="mt-1.5 font-serif italic text-lg sm:text-xl leading-relaxed text-[#1C1917]">
                 {lang === 'de'
                   ? `„${tale.wisdomQuestion[lang]}“`
-                  : lang === 'en' || lang === 'pt'
+                  : lang === 'en' || lang === 'pt' || lang === 'iu'
                     ? `“${tale.wisdomQuestion[lang]}”`
                     : lang === 'ar'
                       ? `«${tale.wisdomQuestion[lang]}»`
@@ -167,12 +192,38 @@ export function TaleDetailView({
             aria-label={UI_COPY.detail.summaryHeading[lang]}
             className="mt-6 sm:mt-8 max-w-prose"
           >
+            {isSupported && (
+              <div className="mb-5">
+                <button
+                  type="button"
+                  onClick={handleToggleSpeech}
+                  aria-pressed={isSpeaking}
+                  className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F] ${
+                    isSpeaking
+                      ? 'border-[#1E3A5F] bg-[#1E3A5F] text-white hover:bg-[#152A47]'
+                      : 'border-stone-300 bg-[#EFECE4]/80 text-[#1C1917] hover:bg-[#EFECE4] hover:border-[#1E3A5F]/40'
+                  }`}
+                >
+                  {isSpeaking ? (
+                    <Square className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                  ) : (
+                    <Volume2 className="w-4 h-4 text-[#1E3A5F]" aria-hidden="true" />
+                  )}
+                  <span>
+                    {isSpeaking
+                      ? STORYBOOK_UI.stopReadingBtn[lang]
+                      : STORYBOOK_UI.listenPageBtn[lang]}
+                  </span>
+                </button>
+              </div>
+            )}
+
             <div className="space-y-5 text-base leading-[1.8] text-[#292524]">
               {tale.summaryParagraphs[lang].map((paragraph, index) => (
                 <p
                   key={index}
                   className={
-                    index === 0 && lang !== 'ar'
+                    index === 0 && lang !== 'ar' && lang !== 'iu'
                       ? 'first-letter:font-serif first-letter:text-5xl first-letter:font-medium first-letter:text-[#1E3A5F] first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-[0.85]'
                       : ''
                   }
@@ -182,6 +233,40 @@ export function TaleDetailView({
               ))}
             </div>
           </section>
+
+          {/* Group Discussion Questions for Children Aged 4–8 */}
+          {discussionQuestions && (
+            <section
+              aria-labelledby="discussion-heading"
+              className="mt-10 pt-8 border-t border-stone-200/90 max-w-prose"
+            >
+              <div className="flex items-center gap-2 text-[#1C1917]">
+                <MessageCircle className="w-4 h-4 text-[#1E3A5F] shrink-0" aria-hidden="true" />
+                <h2 id="discussion-heading" className="font-serif text-xl sm:text-2xl font-medium">
+                  {DISCUSSION_UI.heading[lang]}
+                </h2>
+              </div>
+              <p className="mt-1 text-xs sm:text-[13px] text-stone-500">
+                {DISCUSSION_UI.subtitle[lang]}
+              </p>
+
+              <ol className="mt-5 space-y-4">
+                {discussionQuestions.map((question, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3.5 bg-[#EFECE4]/65 border border-stone-200/80 rounded-xl px-4 py-3.5"
+                  >
+                    <span className="font-serif text-base font-semibold tabular-nums text-[#1E3A5F] shrink-0 pt-0.5">
+                      {idx + 1}.
+                    </span>
+                    <p className="text-[15px] sm:text-base leading-relaxed text-[#292524]">
+                      {question}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
         </div>
 
         {/* Complementary Sidebar: Listening Platforms & Structured Authors / Credits */}

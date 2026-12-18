@@ -1,5 +1,6 @@
 import { CustomPlateId } from '../data/illustratedStories';
 import { Part2PlateId, StoryPlateIllustrationPart2 } from './StoryPlateIllustrationPart2';
+import { Part3PlateId, StoryPlateIllustrationPart3 } from './StoryPlateIllustrationPart3';
 
 const PART2_PLATES: ReadonlySet<string> = new Set<Part2PlateId>([
   'lili-amis',
@@ -28,6 +29,41 @@ const PART2_PLATES: ReadonlySet<string> = new Set<Part2PlateId>([
   'samik-sylvette',
 ]);
 
+const PART3_PLATES: ReadonlySet<string> = new Set<Part3PlateId>([
+  'sapin-vent',
+  'sapin-refus',
+  'sapin-abri',
+  'sapin-hiver',
+  'ciel-bas',
+  'ciel-conseil',
+  'ciel-poussee',
+  'ciel-etoiles',
+  'souris-tribu',
+  'souris-chat',
+  'souris-ruse',
+  'souris-fete',
+  'moufette-mamie',
+  'moufette-sentier',
+  'moufette-nature',
+  'moufette-retour',
+  'secrets-grenouille',
+  'secrets-poisson',
+  'secrets-arcenciel',
+  'secrets-sourires',
+  'simbi-riviere',
+  'simbi-clef',
+  'simbi-secheresse',
+  'simbi-partage',
+  'haches-chute',
+  'haches-or',
+  'haches-argent',
+  'haches-verite',
+  'castor-chantier',
+  'castor-orage',
+  'castor-tristesse',
+  'castor-rebatir',
+]);
+
 interface StoryPlateIllustrationProps {
   plateId: CustomPlateId;
   alt: string;
@@ -43,6 +79,16 @@ export function StoryPlateIllustration({
     return (
       <StoryPlateIllustrationPart2
         plateId={plateId as Part2PlateId}
+        alt={alt}
+        className={className}
+      />
+    );
+  }
+
+  if (PART3_PLATES.has(plateId)) {
+    return (
+      <StoryPlateIllustrationPart3
+        plateId={plateId as Part3PlateId}
         alt={alt}
         className={className}
       />

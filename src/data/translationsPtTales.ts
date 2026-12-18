@@ -340,20 +340,20 @@ export const TALES_PT: Record<string, TalePt> = {
   },
   '20': {
     title: 'O castor perdeu sua casa',
-    origin: 'Conto de criação quebequense · Alexandre Matte',
+    origin: 'Conto de criação franco-ontariano · Alexandre Matte',
     teaser:
-      'Depois de três dias de trabalho duro, uma tempestade súbita arrasta a toca novinha do castor. Será que ele encontrará forças para recomeçar?',
+      'Depois de três dias de trabalho duro, uma tempestade arrasta a barragem do castor. Será que o alce, o coelho e a tartaruga vão devolver-lhe a coragem de recomeçar?',
     summaryParagraphs: [
-      'Após três longos dias serrando, empilhando e trançando galhos, o castor finalmente termina sua cabana aconchegante à beira do rio. De repente, desaba uma tempestade violenta e a correnteza leva toda a sua obra, deixando-o exausto e entristecido.',
-      'Narrado com empatia e energia por Alexandre Matte, este conto original acompanha as crianças diante de pequenas e grandes frustrações: como acolher a tristeza, retomar o fôlego e redescobrir a coragem de recomeçar?',
+      'Após três dias inteiros erguendo sua barragem à beira do rio, o castor vê uma tempestade violenta levar toda a sua casa em instantes. Desconsolado, chora o dia inteiro até que um alce, um coelho e uma paciente tartaruga vêm um a um oferecer ajuda para reconstruir.',
+      'Narrado com empatia por Alexandre Matte, este conto original aborda a resiliência, o acolhimento da tristeza e a força da amizade quando precisamos recomeçar.',
     ],
-    wisdomTheme: 'Resiliência e perseverança',
+    wisdomTheme: 'Resiliência, entreajuda e perseverança',
     wisdomQuestion:
-      'Quando algo que você construiu com muito esforço se desfaz, o que ajuda a recuperar a vontade de tentar de novo?',
+      'Quando algo que você construiu com muito esforço se desfaz, o que ajuda a aceitar a ajuda dos amigos e tentar de novo?',
     imageAlt:
-      'Prancha ilustrada de um castor determinado carregando um galho novo para sua toca no rio enquanto o sol reaparece após a tempestade',
-    plateCaption: 'Prancha 20 — Depois da tempestade, o castor recupera o ânimo galho a galho.',
-    sourceOrAdaptation: 'Conto de criação original de Alexandre Matte',
+      'Ilustração em estilo indígena do Quebec de um castor orgulhoso colocando o último ramo sobre sua barragem no rio',
+    plateCaption: 'Prancha 20 — Depois da tempestade, o castor reconstrói com os amigos.',
+    sourceOrAdaptation: 'Conto de criação original de Alexandre Matte (Petites sagesses)',
   },
   '21': {
     title: 'O galinho e o sultão',
@@ -574,7 +574,7 @@ export const TALES_PT: Record<string, TalePt> = {
     wisdomQuestion:
       'Quando tudo ao redor parece agitado e barulhento, o que ajuda você a encontrar um pouco de calma por dentro?',
     imageAlt:
-      'Prancha ilustrada de uma grande árvore frondosa numa clareira tranquila, com folhas douradas sussurrando ao vento sobre o machado de um lenhador em repouso',
+      'Ilustração em estilo acadiano à beira-mar de um lenhador deitado sob uma grande árvore de folhas sussurrantes diante de casas costeiras coloridas, um cais de madeira e um farol',
     plateCaption: 'Prancha 33 — Sob a grande árvore onde até as folhas entram na conversa.',
     sourceOrAdaptation: 'Conto tradicional, versão oral de Marie-France Comeau',
   },
@@ -608,7 +608,7 @@ export const TALES_PT: Record<string, TalePt> = {
     wisdomQuestion:
       'Como uma refeição ou uma brincadeira fica ainda melhor quando cada um contribui com um pouquinho do que tem?',
     imageAlt:
-      'Prancha ilustrada de um caldeirão fumegante sobre uma fogueira à beira-mar com três pedras lisas de rio e legumes dourados junto à trouxa vermelha de Ti-Jean',
+      'Ilustração no estilo dos marinheiros bretões do século XIX mostrando Ti-Jean de camisa listrada mexendo um caldeirão de sopa das três pedras num porto de granito, cercado por marinheiros e moradores trazendo legumes e pão',
     plateCaption: 'Prancha 35 — A maravilhosa sopa das três pedras a caminho do mar.',
     sourceOrAdaptation: 'Conto tradicional, versão oral de Gaëtane Breton',
   },
@@ -625,7 +625,7 @@ export const TALES_PT: Record<string, TalePt> = {
     wisdomQuestion:
       'Por que muitas vezes é um encontro inesperado pelo caminho que nos ajuda a vencer nossos maiores desafios?',
     imageAlt:
-      'Prancha ilustrada de uma caixa de casca de bétula ornamentada brilhando sob uma estrela mi’kmaw de oito pontas numa floresta silenciosa estrelada',
+      'Ilustração no estilo artesanal indígena da Côte-Nord de Quebec mostrando uma caixa mágica de casca de bétula costurada com raízes e bordada com miçangas florais, brilhando sobre o musgo boreal ao lado de um arco, aljava e mocassins bordados sob a aurora boreal',
     plateCaption: 'Prancha 36 — O brilho misterioso da caixa mágica no coração da floresta.',
     sourceOrAdaptation:
       'Conto tradicional de inspiração mi’kmaw, narrado por Nelson Michaud',
@@ -643,7 +643,7 @@ export const TALES_PT: Record<string, TalePt> = {
     wisdomQuestion:
       'Quando uma tarefa parece impossível à primeira vista, como a perseverança e a ajuda dos amigos podem mudar todo o desfecho?',
     imageAlt:
-      'Prancha ilustrada de um novelo de lã cor-de-rosa atravessado por duas agulhas de tricô sob três fadas luminosas pairando acima de uma manta tecida',
+      'Ilustração no estilo dos contos franceses do século XVIII mostrando a pequena Anna sentada num banco de pedra ao luar enquanto três fadas em vestidos pastel tricotam magicamente uma manta rosada com um novelo luminoso',
     plateCaption: 'Prancha 37 — Palavra de fada em torno do novelo de lã e da manta.',
     sourceOrAdaptation: 'Conto tradicional acadiano, narrado por Anne Godin',
   },

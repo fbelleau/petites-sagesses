@@ -1,3 +1,4 @@
+import { WORLD_MAP_UI } from '../data/taleOriginsMap';
 import { Language, UI_COPY } from '../data/tales';
 import { LanguageDropdown } from './LanguageDropdown';
 
@@ -32,6 +33,13 @@ export function Header({ lang, onLanguageChange, activeView, onGoHome }: HeaderP
             className="hover:text-[#1C1917] hover:underline underline-offset-4 decoration-stone-400 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E3A5F] rounded-sm"
           >
             {UI_COPY.nav.mission[lang]}
+          </button>
+          <button
+            type="button"
+            onClick={() => onGoHome('carte')}
+            className="hover:text-[#1C1917] hover:underline underline-offset-4 decoration-stone-400 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E3A5F] rounded-sm"
+          >
+            {WORLD_MAP_UI.navLabel[lang]}
           </button>
           <button
             type="button"

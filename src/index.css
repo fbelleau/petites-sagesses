@@ -25,6 +25,11 @@
     --font-sans: "Noto Sans Arabic", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   }
 
+  html[lang="iu"] {
+    --font-serif: "Noto Sans Canadian Aboriginal", "Fraunces", Georgia, serif;
+    --font-sans: "Noto Sans Canadian Aboriginal", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
     text-wrap: balance;

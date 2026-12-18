@@ -68,6 +68,7 @@ import poirierP2Marche from '../assets/images/poirier_p2_marche_1797574519600.jp
 import poirierP3Nuages from '../assets/images/poirier_p3_nuages_1797574521000.jpg';
 import poirierP4Cuisine from '../assets/images/poirier_p4_cuisine_1797574522142.jpg';
 import poirierP5Recolte from '../assets/images/poirier_p5_recolte_1797574523952.jpg';
+import poirierP6Sylvette from '../assets/images/poirier_p6_sylvette_1797603689605.jpg';
 
 import tale11PlumeMagique from '../assets/images/tale_11_plume_magique_1797567377432.jpg';
 import plumeP2Inconnu from '../assets/images/plume_p2_inconnu_1797569783082.jpg';
@@ -80,6 +81,71 @@ import tale12NinoSamik from '../assets/images/tale_12_nino_samik_1797567377708.j
 import samikP2Silence from '../assets/images/samik_p2_silence_1797569878155.jpg';
 import samikP3Animaux from '../assets/images/samik_p3_animaux_1797569880134.jpg';
 import samikP4Potiers from '../assets/images/samik_p4_potiers_1797569881631.jpg';
+import samikP5Chant from '../assets/images/samik_p5_chant_1797603600069.jpg';
+import samikP6Sylvette from '../assets/images/samik_p6_sylvette_1797603583477.jpg';
+
+import sapinP1Oiseau from '../assets/images/sapin_p1_oiseau_1797603271235.jpg';
+import sapinP2Bouleau from '../assets/images/sapin_p2_bouleau_1797603271513.jpg';
+import sapinP3Chene from '../assets/images/sapin_p3_chene_1797603273147.jpg';
+import sapinP4Abri from '../assets/images/sapin_p4_abri_1797603275796.jpg';
+import sapinP5Hiver from '../assets/images/sapin_p5_hiver_1797603276142.jpg';
+import sapinP6Sylvette from '../assets/images/sapin_p6_sylvette_1797603275564.jpg';
+
+import cielP1Bas from '../assets/images/ciel_p1_bas_1797603937132.jpg';
+import cielP2Adultes from '../assets/images/ciel_p2_adultes_1797603938850.jpg';
+import cielP3Conseil from '../assets/images/ciel_p3_conseil_1797603940618.jpg';
+import cielP4Poussee from '../assets/images/ciel_p4_poussee_1797603942664.jpg';
+import cielP5Etoiles from '../assets/images/ciel_p5_etoiles_1797603942475.jpg';
+import cielP6Sylvette from '../assets/images/ciel_p6_sylvette_1797603942279.jpg';
+
+import sourisP1Famille from '../assets/images/souris_p1_famille_1797604039912.jpg';
+import sourisP2Tribu from '../assets/images/souris_p2_tribu_1797604039465.jpg';
+import sourisP3Chat from '../assets/images/souris_p3_chat_1797604043968.jpg';
+import sourisP4Chaine from '../assets/images/souris_p4_chaine_1797604042892.jpg';
+import sourisP5Lune from '../assets/images/souris_p5_lune_1797604043710.jpg';
+import sourisP6Sylvette from '../assets/images/souris_p6_sylvette_1797604043053.jpg';
+
+import moufetteP1Automne from '../assets/images/moufette_p1_automne_1797604264628.jpg';
+import moufetteP2Mamie from '../assets/images/moufette_p2_mamie_1797604265490.jpg';
+import moufetteP3Sentier from '../assets/images/moufette_p3_sentier_1797604265263.jpg';
+import moufetteP4Nature from '../assets/images/moufette_p4_nature_1797604269276.jpg';
+import moufetteP5Retour from '../assets/images/moufette_p5_retour_1797604269138.jpg';
+import moufetteP6Sylvette from '../assets/images/moufette_p6_sylvette_1797604272502.jpg';
+
+import secretsP1Loup from '../assets/images/secrets_p1_loup_1797604557834.jpg';
+import secretsP2Grenouille from '../assets/images/secrets_p2_grenouille_1797604559075.jpg';
+import secretsP3Poisson from '../assets/images/secrets_p3_poisson_1797604564433.jpg';
+import secretsP4Arcenciel from '../assets/images/secrets_p4_arcenciel_1797604565452.jpg';
+import secretsP5Sourires from '../assets/images/secrets_p5_sourires_1797604564630.jpg';
+import secretsP6Sylvette from '../assets/images/secrets_p6_sylvette_1797604563366.jpg';
+
+import simbiP1Riviere from '../assets/images/simbi_p1_riviere_1797604665859.jpg';
+import simbiP2Animaux from '../assets/images/simbi_p2_animaux_1797604665951.jpg';
+import simbiP3Clef from '../assets/images/simbi_p3_clef_1797604667248.jpg';
+import simbiP4Secheresse from '../assets/images/simbi_p4_secheresse_1797604669685.jpg';
+import simbiP5Partage from '../assets/images/simbi_p5_partage_1797604854731.jpg';
+import simbiP6Sylvette from '../assets/images/simbi_p6_sylvette_1797604669479.jpg';
+
+import hachesP1Chute from '../assets/images/haches_p1_chute_1797605262200.jpg';
+import hachesP2Sirene from '../assets/images/haches_p2_sirene_v2_1797605464241.jpg';
+import hachesP3Or from '../assets/images/haches_p3_or_v2_1797605469299.jpg';
+import hachesP4Argent from '../assets/images/haches_p4_argent_v2_1797605469722.jpg';
+import hachesP5Recompense from '../assets/images/haches_p5_recompense_v2_1797605468619.jpg';
+import hachesP6Sylvette from '../assets/images/haches_p6_sylvette_1797605269193.jpg';
+
+import castorP1Maison from '../assets/images/castor_p1_maison_1797605600542.jpg';
+import castorP2Orage from '../assets/images/castor_p2_orage_1797605600128.jpg';
+import castorP3Amis from '../assets/images/castor_p3_amis_1797605602031.jpg';
+import castorP4Tortue from '../assets/images/castor_p4_tortue_1797605603880.jpg';
+import castorP5Rebatir from '../assets/images/castor_p5_rebatir_1797605605950.jpg';
+import castorP6Sylvette from '../assets/images/castor_p6_sylvette_1797605605522.jpg';
+
+import tale21CoqSultan from '../assets/images/tale_21_coq_sultan_1797606859106.jpg';
+import tale22HeronsTortue from '../assets/images/tale_22_herons_tortue_1797606859409.jpg';
+import tale23ArbreVoeux from '../assets/images/tale_23_arbre_voeux_1797606862651.jpg';
+import tale24BonniePapillon from '../assets/images/tale_24_bonnie_papillon_1797606863031.jpg';
+import tale25LeBossu from '../assets/images/tale_25_le_bossu_1797606865034.jpg';
+import tale26PantinGerald from '../assets/images/tale_26_pantin_gerald_1797606865244.jpg';
 
 import tale27RoiSouris from '../assets/images/tale_27_roi_souris_1797569465020.jpg';
 import tale28TarteFraises from '../assets/images/tale_28_tarte_fraises_1797569466628.jpg';
@@ -87,6 +153,11 @@ import tale29GrainAvoine from '../assets/images/tale_29_grain_avoine_17975694678
 import tale30LaKassa from '../assets/images/tale_30_la_kassa_1797569468847.jpg';
 import tale31PetitChatPerdu from '../assets/images/tale_31_petit_chat_perdu_1797569469753.jpg';
 import tale32RoiKarinou from '../assets/images/tale_32_roi_karinou_1797569470562.jpg';
+import tale33ArbreSagesse from '../assets/images/tale_33_arbre_sagesse_1797605802624.jpg';
+import tale34LionSinge from '../assets/images/tale_34_lion_singe_savane_1797606028082.jpg';
+import tale35SoupeCailloux from '../assets/images/tale_35_soupe_breton_1797606488996.jpg';
+import tale36BoiteMagique from '../assets/images/tale_36_boite_magique_1797606156929.jpg';
+import tale37TroisFees from '../assets/images/tale_37_trois_fees_1797606684327.jpg';
 
 export const STORY_IMAGES = {
   mamieP1: taleMamiePoulette,
@@ -159,6 +230,7 @@ export const STORY_IMAGES = {
   poirierP3: poirierP3Nuages,
   poirierP4: poirierP4Cuisine,
   poirierP5: poirierP5Recolte,
+  poirierP6: poirierP6Sylvette,
 
   tale11: tale11PlumeMagique,
   plumeP2: plumeP2Inconnu,
@@ -171,6 +243,71 @@ export const STORY_IMAGES = {
   samikP2: samikP2Silence,
   samikP3: samikP3Animaux,
   samikP4: samikP4Potiers,
+  samikP5: samikP5Chant,
+  samikP6: samikP6Sylvette,
+
+  sapinP1: sapinP1Oiseau,
+  sapinP2: sapinP2Bouleau,
+  sapinP3: sapinP3Chene,
+  sapinP4: sapinP4Abri,
+  sapinP5: sapinP5Hiver,
+  sapinP6: sapinP6Sylvette,
+
+  cielP1: cielP1Bas,
+  cielP2: cielP2Adultes,
+  cielP3: cielP3Conseil,
+  cielP4: cielP4Poussee,
+  cielP5: cielP5Etoiles,
+  cielP6: cielP6Sylvette,
+
+  sourisP1: sourisP1Famille,
+  sourisP2: sourisP2Tribu,
+  sourisP3: sourisP3Chat,
+  sourisP4: sourisP4Chaine,
+  sourisP5: sourisP5Lune,
+  sourisP6: sourisP6Sylvette,
+
+  moufetteP1: moufetteP1Automne,
+  moufetteP2: moufetteP2Mamie,
+  moufetteP3: moufetteP3Sentier,
+  moufetteP4: moufetteP4Nature,
+  moufetteP5: moufetteP5Retour,
+  moufetteP6: moufetteP6Sylvette,
+
+  secretsP1: secretsP1Loup,
+  secretsP2: secretsP2Grenouille,
+  secretsP3: secretsP3Poisson,
+  secretsP4: secretsP4Arcenciel,
+  secretsP5: secretsP5Sourires,
+  secretsP6: secretsP6Sylvette,
+
+  simbiP1: simbiP1Riviere,
+  simbiP2: simbiP2Animaux,
+  simbiP3: simbiP3Clef,
+  simbiP4: simbiP4Secheresse,
+  simbiP5: simbiP5Partage,
+  simbiP6: simbiP6Sylvette,
+
+  hachesP1: hachesP1Chute,
+  hachesP2: hachesP2Sirene,
+  hachesP3: hachesP3Or,
+  hachesP4: hachesP4Argent,
+  hachesP5: hachesP5Recompense,
+  hachesP6: hachesP6Sylvette,
+
+  castorP1: castorP1Maison,
+  castorP2: castorP2Orage,
+  castorP3: castorP3Amis,
+  castorP4: castorP4Tortue,
+  castorP5: castorP5Rebatir,
+  castorP6: castorP6Sylvette,
+
+  tale21: tale21CoqSultan,
+  tale22: tale22HeronsTortue,
+  tale23: tale23ArbreVoeux,
+  tale24: tale24BonniePapillon,
+  tale25: tale25LeBossu,
+  tale26: tale26PantinGerald,
 
   tale27: tale27RoiSouris,
   tale28: tale28TarteFraises,
@@ -178,4 +315,9 @@ export const STORY_IMAGES = {
   tale30: tale30LaKassa,
   tale31: tale31PetitChatPerdu,
   tale32: tale32RoiKarinou,
+  tale33: tale33ArbreSagesse,
+  tale34: tale34LionSinge,
+  tale35: tale35SoupeCailloux,
+  tale36: tale36BoiteMagique,
+  tale37: tale37TroisFees,
 } as const;

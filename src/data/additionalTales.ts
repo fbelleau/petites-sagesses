@@ -3,6 +3,7 @@ import { STORY_IMAGES } from './images';
 import type { ListenLink, Tale, TaleCategory, TrilingualText } from './tales';
 import { ADDITIONAL_TALES_DE } from './translationsDeAdditionalTales';
 import { TALES_AR } from './translationsArTales';
+import { TALES_IU } from './translationsIuTales';
 import { TALES_PT } from './translationsPtTales';
 
 interface CompactTaleSeed {
@@ -39,6 +40,7 @@ function hydrateAdditionalTales(
     const de = ADDITIONAL_TALES_DE[seed.id];
     const ar = TALES_AR[seed.id];
     const pt = TALES_PT[seed.id];
+    const iu = TALES_IU[seed.id];
     return {
       id: seed.id,
       slug: seed.slug,
@@ -48,38 +50,43 @@ function hydrateAdditionalTales(
       ageRange: '4–8',
       image: seed.image ?? '',
       artworkPlate: seed.artworkPlate,
-      title: { ...seed.title, de: de.title, ar: ar.title, pt: pt.title },
-      origin: { ...seed.origin, de: de.origin, ar: ar.origin, pt: pt.origin },
-      teaser: { ...seed.teaser, de: de.teaser, ar: ar.teaser, pt: pt.teaser },
+      title: { ...seed.title, de: de.title, ar: ar.title, pt: pt.title, iu: iu.title },
+      origin: { ...seed.origin, de: de.origin, ar: ar.origin, pt: pt.origin, iu: iu.origin },
+      teaser: { ...seed.teaser, de: de.teaser, ar: ar.teaser, pt: pt.teaser, iu: iu.teaser },
       summaryParagraphs: {
         ...seed.summaryParagraphs,
         de: de.summaryParagraphs,
         ar: ar.summaryParagraphs,
         pt: pt.summaryParagraphs,
+        iu: iu.summaryParagraphs,
       },
       wisdomTheme: {
         ...seed.wisdomTheme,
         de: de.wisdomTheme,
         ar: ar.wisdomTheme,
         pt: pt.wisdomTheme,
+        iu: iu.wisdomTheme,
       },
       wisdomQuestion: {
         ...seed.wisdomQuestion,
         de: de.wisdomQuestion,
         ar: ar.wisdomQuestion,
         pt: pt.wisdomQuestion,
+        iu: iu.wisdomQuestion,
       },
       imageAlt: {
         ...seed.imageAlt,
         de: de.imageAlt,
         ar: ar.imageAlt,
         pt: pt.imageAlt,
+        iu: iu.imageAlt,
       },
       plateCaption: {
         ...seed.plateCaption,
         de: de.plateCaption,
         ar: ar.plateCaption,
         pt: pt.plateCaption,
+        iu: iu.plateCaption,
       },
       authors: {
         storyteller: seed.storyteller,
@@ -88,6 +95,7 @@ function hydrateAdditionalTales(
           de: de.sourceOrAdaptation,
           ar: ar.sourceOrAdaptation,
           pt: pt.sourceOrAdaptation,
+          iu: iu.sourceOrAdaptation,
         },
         host: 'Sylvi Belleau (Sylvette la chouette)',
         childGuest: DEFAULT_CHILD_GUEST,
@@ -485,7 +493,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'la-legende-du-petit-sapin',
     category: 'traditional',
     durationMinutes: 11,
-    artworkPlate: 'petit-sapin',
+    image: STORY_IMAGES.sapinP5,
     title: {
       fr: 'La légende du petit sapin',
       en: 'The Legend of the Little Fir Tree',
@@ -548,7 +556,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'le-ciel-et-les-enfants',
     category: 'traditional',
     durationMinutes: 12,
-    artworkPlate: 'ciel-enfants',
+    image: STORY_IMAGES.cielP4,
     title: {
       fr: 'Le ciel et les enfants',
       en: 'The Sky and the Children',
@@ -611,7 +619,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'maman-souris',
     category: 'traditional',
     durationMinutes: 11,
-    artworkPlate: 'maman-souris',
+    image: STORY_IMAGES.sourisP1,
     title: {
       fr: 'Maman Souris',
       en: 'Mama Mouse',
@@ -674,7 +682,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'la-petite-moufette',
     category: 'creation',
     durationMinutes: 12,
-    artworkPlate: 'petite-moufette',
+    image: STORY_IMAGES.moufetteP1,
     title: {
       fr: 'La petite moufette',
       en: 'The Little Skunk',
@@ -737,7 +745,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'les-gardeurs-de-secrets',
     category: 'traditional',
     durationMinutes: 12,
-    artworkPlate: 'gardeurs-secrets',
+    image: STORY_IMAGES.secretsP1,
     title: {
       fr: 'Les gardeurs de secrets',
       en: 'The Keepers of Secrets',
@@ -800,7 +808,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'le-crapaud-et-simbi',
     category: 'traditional',
     durationMinutes: 12,
-    artworkPlate: 'crapaud-simbi',
+    image: STORY_IMAGES.simbiP1,
     title: {
       fr: 'Le crapaud et Simbi',
       en: 'The Toad and Simbi',
@@ -863,7 +871,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'les-trois-haches',
     category: 'traditional',
     durationMinutes: 11,
-    artworkPlate: 'trois-haches',
+    image: STORY_IMAGES.hachesP5,
     title: {
       fr: 'Les trois haches',
       en: 'The Three Axes',
@@ -926,61 +934,61 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'castor-a-perdu-sa-maison',
     category: 'creation',
     durationMinutes: 11,
-    artworkPlate: 'castor-maison',
+    image: STORY_IMAGES.castorP1,
     title: {
       fr: 'Castor a perdu sa maison',
       en: 'Beaver Lost His Home',
       es: 'Castor perdió su casa',
     },
     origin: {
-      fr: 'Conte de création québécois · Alexandre Matte',
-      en: 'Original Québec tale · Alexandre Matte',
-      es: 'Cuento de creación quebequense · Alexandre Matte',
+      fr: 'Conte de création franco-ontarien · Alexandre Matte',
+      en: 'Original Franco-Ontarian tale · Alexandre Matte',
+      es: 'Cuento de creación franco-ontariano · Alexandre Matte',
     },
     teaser: {
-      fr: 'Après trois jours de dur labeur, un terrible orage emporte la maison toute neuve de Castor. Trouvera-t-il la force de rebâtir ?',
-      en: 'After three days of hard work, a sudden storm sweeps away Beaver’s brand-new lodge. Will he find the courage to start again?',
-      es: 'Tras tres días de arduo trabajo, una tormenta arrastra la casa recién construida de Castor. ¿Encontrará fuerzas para volver a empezar?',
+      fr: 'Après trois jours de dur labeur, un terrible orage emporte le barrage de Castor. L’orignal, le lapin puis la tortue sauront-ils lui redonner le courage de rebâtir ?',
+      en: 'After three days of hard work, a sudden storm sweeps away Beaver’s dam. Will Moose, Rabbit, and Turtle help him find the courage to rebuild?',
+      es: 'Tras tres días de arduo trabajo, una tormenta arrastra el dique de Castor. ¿Podrán el alce, el conejo y la tortuga devolverle el ánimo para reconstruir?',
     },
     summaryParagraphs: {
       fr: [
-        'Après trois jours entiers à couper, empiler et tresser ses branches, Castor achève enfin sa belle maison sur la rivière. Mais un orage foudroyant éclate soudain et les eaux en crue emportent tout son travail, le laissant fatigué et découragé.',
-        'Raconté avec empathie et entrain par Alexandre Matte, ce conte de création accompagne les enfants face aux petites et grandes déceptions : comment accueillir sa tristesse, reprendre son souffle et retrouver le courage de recommencer ?',
+        'Après trois jours entiers à bâtir solidement son barrage sur la rivière, Castor voit un terrible orage emporter toute sa maison en quelques instants. Dévasté, il pleure toute la journée ; tour à tour, un orignal, un lapin puis une patiente tortue viennent lui offrir leur aide pour tout reconstruire.',
+        'Créé et raconté avec empathie par Alexandre Matte, ce conte de la série Petites sagesses aborde la résilience, le droit à la tristesse et la force de l’entraide lorsqu’il faut retrouver le courage de recommencer.',
       ],
       en: [
-        'After three full days of gathering and stacking branches, Beaver finally finishes his cozy river lodge. Suddenly a fierce storm breaks and the swelling current sweeps everything away, leaving him tired and heartbroken.',
-        'Told with warmth and heart by Alexandre Matte, this original story helps children navigate disappointment—showing how acknowledging sadness can gently lead back to resilience and starting anew.',
+        'After three full days of building his sturdy dam-lodge on the river, Beaver watches a fierce storm sweep his entire home away in moments. Heartbroken, he cries all day long—until a moose, a rabbit, and a patient turtle each arrive to offer their help.',
+        'Created and told with warmth by Alexandre Matte, this Petites sagesses story explores resilience, welcoming sadness, and how accepting helping hands gives us the courage to start again.',
       ],
       es: [
-        'Tras tres días enteros reuniendo ramas, Castor termina por fin su acogedora casa junto al río. De pronto estalla una gran tormenta y la corriente se lleva todo su esfuerzo, dejándolo agotado y triste.',
-        'Narrado con empatía por Alexandre Matte, este cuento de creación enseña a acoger la frustración y recuperar la fuerza para reconstruir.',
+        'Tras tres días enteros construyendo su dique en el río, Castor ve cómo una terrible tormenta arrastra toda su casa en unos instantes. Desconsolado, llora todo el día mientras un alce, un conejo y una paciente tortuga acuden uno tras otro a ofrecerle ayuda.',
+        'Creado y narrado con empatía por Alexandre Matte, este relato celebra la resiliencia, el valor de las emociones y la fuerza de la ayuda mutua para volver a empezar.',
       ],
     },
     wisdomTheme: {
-      fr: 'Résilience et persévérance',
-      en: 'Resilience & perseverance',
-      es: 'Resiliencia y perseverancia',
+      fr: 'Résilience, entraide et persévérance',
+      en: 'Resilience, helping hands & perseverance',
+      es: 'Resiliencia, ayuda mutua y perseverancia',
     },
     wisdomQuestion: {
-      fr: 'Quand quelque chose que tu as construit se brise, qu’est-ce qui t’aide à retrouver l’envie de recommencer ?',
-      en: 'When something you worked hard to build falls apart, what helps you find the heart to try again?',
-      es: 'Cuando algo que construiste con esfuerzo se rompe, ¿qué te ayuda a recuperar las ganas de volver a intentarlo?',
+      fr: 'Quand quelque chose que tu as construit se brise, qu’est-ce qui t’aide à accepter l’aide des autres et à retrouver l’envie de recommencer ?',
+      en: 'When something you worked hard to build falls apart, what helps you accept a friend’s help and try again?',
+      es: 'Cuando algo que construiste con esfuerzo se rompe, ¿qué te ayuda a aceptar la ayuda de tus amigos y volver a intentarlo?',
     },
     imageAlt: {
-      fr: 'Planche illustrée d’un castor portant une branche fraîche vers sa hutte sur la rivière tandis que le soleil perce après l’orage',
-      en: 'Illustrated storybook plate of a determined beaver carrying a leafy branch toward his river lodge as sunshine breaks through storm clouds',
-      es: 'Lámina ilustrada de un castor llevando una rama fresca hacia su refugio en el río mientras sale el sol tras la tormenta',
+      fr: 'Illustration de style autochtone du Québec montrant Castor fier de poser la dernière branche sur son barrage au bord de la rivière',
+      en: 'Quebec Indigenous Woodland-style illustration of Beaver proudly placing the final leafy branch on his river dam',
+      es: 'Ilustración de estilo indígena de Quebec de Castor colocando orgulloso la última rama sobre su dique en el río',
     },
     plateCaption: {
-      fr: 'Planche 20 — Après l’orage, Castor rassemble son courage branche par branche.',
-      en: 'Plate 20 — After the storm, Beaver rebuilds branch by branch.',
-      es: 'Lámina 20 — Tras la tormenta, Castor reconstruye rama a rama.',
+      fr: 'Planche 20 — Après l’orage, Castor retrouve le courage de rebâtir avec ses amis.',
+      en: 'Plate 20 — After the storm, Beaver finds the courage to rebuild with his friends.',
+      es: 'Lámina 20 — Tras la tormenta, Castor recupera el valor para reconstruir con sus amigos.',
     },
     storyteller: 'Alexandre Matte',
     sourceOrAdaptation: {
-      fr: 'Conte de création originale par Alexandre Matte',
-      en: 'Original tale created by Alexandre Matte',
-      es: 'Cuento de creación original de Alexandre Matte',
+      fr: 'Conte de création originale par Alexandre Matte (vidéo YouTube Petites sagesses)',
+      en: 'Original tale created by Alexandre Matte (Petites sagesses YouTube episode)',
+      es: 'Cuento de creación original de Alexandre Matte (episodio de YouTube Petites sagesses)',
     },
     searchQuery: 'Castor a perdu sa maison Alexandre Matte',
   },
@@ -989,7 +997,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'le-petit-coq-et-le-sultan',
     category: 'traditional',
     durationMinutes: 12,
-    artworkPlate: 'petit-coq-sultan',
+    image: STORY_IMAGES.tale21,
     title: {
       fr: 'Le petit coq et le sultan',
       en: 'The Little Rooster and the Sultan',
@@ -1052,7 +1060,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'les-herons-et-la-tortue',
     category: 'traditional',
     durationMinutes: 12,
-    artworkPlate: 'herons-tortue',
+    image: STORY_IMAGES.tale22,
     title: {
       fr: 'Les hérons et la tortue',
       en: 'The Herons and the Turtle',
@@ -1115,7 +1123,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'ti-jean-et-l-arbre-des-voeux',
     category: 'traditional',
     durationMinutes: 13,
-    artworkPlate: 'arbre-voeux',
+    image: STORY_IMAGES.tale23,
     title: {
       fr: 'Ti-Jean et l’arbre des vœux',
       en: 'Ti-Jean and the Wishing Tree',
@@ -1178,7 +1186,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'bonnie-le-papillon',
     category: 'creation',
     durationMinutes: 11,
-    artworkPlate: 'bonnie-papillon',
+    image: STORY_IMAGES.tale24,
     title: {
       fr: 'Bonnie le papillon',
       en: 'Bonnie the Butterfly',
@@ -1241,7 +1249,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'le-bossu',
     category: 'traditional',
     durationMinutes: 12,
-    artworkPlate: 'le-bossu',
+    image: STORY_IMAGES.tale25,
     title: {
       fr: 'Le Bossu',
       en: 'The Hunchback',
@@ -1304,7 +1312,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'le-pantin-de-l-oncle-gerald',
     category: 'creation',
     durationMinutes: 12,
-    artworkPlate: 'pantin-gerald',
+    image: STORY_IMAGES.tale26,
     title: {
       fr: 'Le pantin de l’oncle Gérald',
       en: 'Uncle Gérald’s Wooden Puppet',
@@ -1745,7 +1753,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'l-arbre-de-la-sagesse',
     category: 'traditional',
     durationMinutes: 11,
-    artworkPlate: 'arbre-sagesse',
+    image: STORY_IMAGES.tale33,
     title: {
       fr: 'L’arbre de la sagesse',
       en: 'The Tree of Wisdom',
@@ -1786,9 +1794,9 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
       es: 'Cuando todo parece demasiado ruidoso a tu alrededor, ¿qué te ayuda a encontrar calma por dentro?',
     },
     imageAlt: {
-      fr: 'Planche illustrée d’un grand arbre feuillu dans une clairière paisible dont les feuilles dorées murmurent dans la brise au-dessus d’une hache posée aux racines',
-      en: 'Illustrated storybook plate of a grand leafy tree in a tranquil sunlit clearing with golden whispering leaves drifting above a resting woodcutter’s axe',
-      es: 'Lámina ilustrada de un gran árbol frondoso en un claro tranquilo con hojas doradas que susurran en la brisa junto al hacha del leñador',
+      fr: 'Illustration de style acadien au bord de la mer montrant un bûcheron allongé sous un grand arbre aux feuilles murmurantes, face à un village côtier coloré, un quai et un phare',
+      en: 'Acadian folk-art seaside illustration of a resting woodcutter lying beneath a grand whispering tree overlooking colorful coastal houses, a wooden wharf, fishing boats, and a lighthouse',
+      es: 'Ilustración de estilo acadiense junto al mar con un leñador descansando bajo un gran árbol de hojas susurrantes frente a casas costeras coloridas, un muelle y un faro',
     },
     plateCaption: {
       fr: 'Planche 33 — Sous le grand arbre où même les feuilles ont leur mot à dire.',
@@ -1808,7 +1816,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'le-lion-et-le-singe',
     category: 'traditional',
     durationMinutes: 12,
-    artworkPlate: 'lion-singe',
+    image: STORY_IMAGES.tale34,
     title: {
       fr: 'Le lion et le singe',
       en: 'The Lion and the Monkey',
@@ -1871,7 +1879,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'la-soupe-aux-trois-cailloux',
     category: 'traditional',
     durationMinutes: 11,
-    artworkPlate: 'soupe-cailloux',
+    image: STORY_IMAGES.tale35,
     title: {
       fr: 'La soupe aux trois cailloux',
       en: 'Three-Stone Soup',
@@ -1912,9 +1920,9 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
       es: '¿Cómo se vuelve mucho más especial una comida o un juego cuando cada persona aporta algo suyo?',
     },
     imageAlt: {
-      fr: 'Planche illustrée d’un chaudron fumant sur un feu de camp au bord de la mer contenant trois galets gris et des légumes dorés près du baluchon rouge de Ti-Jean',
-      en: 'Illustrated storybook plate of a steaming cast-iron cauldron bubbling over a coastal fire with three smooth river stones and herbs beside Ti-Jean’s red traveler bundle',
-      es: 'Lámina ilustrada de un caldero humeante junto al mar con tres piedras lisas y verduras doradas al lado del hatillo rojo de Ti-Jean',
+      fr: 'Illustration dans le style des marins bretons du XIXe siècle montrant Ti-Jean en marinière remuant un chaudron de soupe aux trois cailloux sur un port de granit, entouré de marins en vareuse et de villageoises apportant légumes et pain',
+      en: '19th-century Breton maritime illustration of young Ti-Jean in a striped marinière stirring a steaming cauldron of three-stone soup on a stone harbor quay surrounded by sailors in blue vareuses and villagers bringing vegetables and bread',
+      es: 'Ilustración al estilo de los marineros bretones del siglo XIX con Ti-Jean removiendo un caldero de sopa de tres piedras en un puerto de granito, rodeado de marineros y aldeanas con cestas de verduras y pan',
     },
     plateCaption: {
       fr: 'Planche 35 — La merveilleuse soupe aux trois cailloux en chemin vers la mer.',
@@ -1934,7 +1942,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'la-boite-magique',
     category: 'traditional',
     durationMinutes: 12,
-    artworkPlate: 'boite-magique',
+    image: STORY_IMAGES.tale36,
     title: {
       fr: 'La boîte magique',
       en: 'The Magic Box',
@@ -1975,9 +1983,9 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
       es: '¿Por qué a menudo un encuentro inesperado nos ayuda a lograr los mayores caminos?',
     },
     imageAlt: {
-      fr: 'Planche illustrée d’une boîte magique en écorce de bouleau ornée de motifs géométriques brillant sous une étoile mi’kmaw à huit branches dans la forêt nocturne',
-      en: 'Illustrated storybook plate of a decorated birchbark magic box glowing beneath a radiant Mi’kmaw eight-pointed star in a tranquil starry forest',
-      es: 'Lámina ilustrada de una caja mágica de corteza de abedul decorada que brilla bajo una estrella mi’kmaw de ocho puntas en un bosque estrellado',
+      fr: 'Illustration artisanale autochtone de la Côte-Nord montrant une boîte magique en écorce de bouleau cousue de racines d’épinette et brodée de perles florales, brillant sur la mousse boréale près d’un arc, d’un carquois et de mocassins perlés sous les aurores boréales',
+      en: 'Québec Côte-Nord Indigenous craft illustration of a spruce-root-stitched birchbark magic box adorned with floral beadwork glowing softly on boreal moss beside a wooden bow, beaded leather quiver, and embroidered moccasins beneath the northern lights',
+      es: 'Ilustración artesanal indígena de la Côte-Nord de Quebec con una caja mágica de corteza de abedul cosida con raíces y bordada con cuentas florales, brillando sobre el musgo boreal junto a un arco, un carcaj y mocasines bordados bajo la aurora boreal',
     },
     plateCaption: {
       fr: 'Planche 36 — La lueur mystérieuse de la boîte magique au cœur de la forêt.',
@@ -1997,7 +2005,7 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
     slug: 'les-trois-fees-et-la-pelote-de-laine',
     category: 'traditional',
     durationMinutes: 12,
-    artworkPlate: 'trois-fees',
+    image: STORY_IMAGES.tale37,
     title: {
       fr: 'Les trois fées et la pelote de laine',
       en: 'The Three Fairies and the Ball of Yarn',
@@ -2038,9 +2046,9 @@ const ADDITIONAL_TALE_SEEDS: CompactTaleSeed[] = [
       es: 'Cuando una tarea parece imposible al principio, ¿cómo pueden cambiarlo todo la perseverancia y la ayuda de los demás?',
     },
     imageAlt: {
-      fr: 'Planche illustrée d’une pelote de laine rose traversée par deux aiguilles à tricoter et survolée par trois petites fées lumineuses au-dessus d’une couverture tissée',
-      en: 'Illustrated storybook plate of a rose-pink ball of yarn with crossed wooden knitting needles beneath three glowing fairies floating over a woven blanket',
-      es: 'Lámina ilustrada de un ovillo de lana rosada con agujas de tejer cruzadas bajo tres hadas luminosas flotando sobre una manta tejida',
+      fr: 'Illustration dans le style des contes français du XVIIIe siècle montrant la petite Anna assise sur un banc de pierre au clair de lune tandis que trois fées en robes pastel tricotent magiquement une couverture rosée avec une pelote de laine lumineuse',
+      en: '18th-century French fairy tale illustration of young Anna seated on a moonlit stone bench beside a cottage as three Rococo fairies in pastel gowns magically knit an ornate rose wool blanket with a glowing ball of yarn',
+      es: 'Ilustración al estilo de los cuentos franceses del siglo XVIII con la pequeña Anna sentada en un banco de piedra bajo la luna mientras tres hadas en vestidos pastel tejen mágicamente una manta rosada con un ovillo luminoso',
     },
     plateCaption: {
       fr: 'Planche 37 — Parole de fée autour de la pelote de laine et de la couverture.',
